@@ -25,7 +25,7 @@
             alt=""
             :label="$product->name"
             variant="dark"
-            sizes="(min-width: 1100px) 33vw, 50vw"
+            sizes="(min-width: 600px) 50vw, 100vw"
             class="absolute inset-0 bg-velvet"
         />
     </div>

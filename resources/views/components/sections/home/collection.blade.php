@@ -86,7 +86,7 @@
     @else
         <x-common.section-container as="ul" class="product-grid product-grid-home" role="list">
             @foreach ($products as $product)
-                <x-common.reveal as="li" :delay="($loop->index % 3) * 0.12" class="product-grid-item">
+                <x-common.reveal as="li" :delay="($loop->index % 2) * 0.12" class="product-grid-item">
                     <x-sections.home.product-card :product="$product" :index="$loop->index" />
                 </x-common.reveal>
             @endforeach

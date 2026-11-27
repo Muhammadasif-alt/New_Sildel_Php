@@ -421,12 +421,6 @@
         }
     }
 
-    @media (min-width: 68.75rem) {
-        .treasure-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
-
     .treasure-grid-item[hidden] {
         display: none;
     }

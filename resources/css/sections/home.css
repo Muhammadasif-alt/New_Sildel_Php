@@ -356,7 +356,7 @@
         opacity: 1;
     }
 
-    /* 3 per row (2 on tablets and small screens); an incomplete last row is centred. */
+    /* 2 per row so each piece is shown large; an incomplete last row is centred. */
     .product-grid {
         --grid-gap: clamp(12px, 1.6vw, 22px);
         --grid-cols: 2;
@@ -381,12 +381,6 @@
     @media (max-width: 599px) {
         .product-grid-home {
             --grid-cols: 1;
-        }
-    }
-
-    @media (min-width: 56.25rem) {
-        .product-grid {
-            --grid-cols: 3;
         }
     }
 

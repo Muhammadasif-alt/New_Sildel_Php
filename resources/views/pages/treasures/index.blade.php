@@ -29,7 +29,7 @@
         <x-common.section-container as="ul" class="treasure-grid" role="list">
             @foreach ($products as $product)
                 <li class="treasure-grid-item" data-category="{{ $product->category }}" @if ($active && $product->category !== $active) hidden @endif>
-                    <x-common.reveal :delay="($loop->index % 3) * 0.08" :y="24">
+                    <x-common.reveal :delay="($loop->index % 2) * 0.08" :y="24">
                         <x-sections.home.product-card :product="$product" :index="$loop->index" />
                     </x-common.reveal>
                 </li>

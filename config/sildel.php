@@ -225,7 +225,7 @@ return [
                 ],
 
                 // Pieces shown in the home collection, in order (slugs from config/treasures.php).
-                'featured' => ['hot-spring', 'crescent', 'alexis', 'leaf-golden', 'halley', 'carre-dor', 'shell', 'shale-coast', 'abyss'],
+                'featured' => ['hot-spring', 'crescent', 'alexis', 'leaf-golden', 'halley', 'abyss'],
 
                 // Large photographs of pieces in a room, shown above the collection grid.
                 // Keyed by product slug; the first two stand side by side, the third runs full width.
