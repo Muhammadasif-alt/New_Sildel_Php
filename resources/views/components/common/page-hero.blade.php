@@ -2,7 +2,7 @@
     common/page-hero: the opening section of every inner page.
 
     kicker, title (lines with *emphasis*), intro
-    tone:       light (paper, default) | dark (onyx)
+    tone:       dark (onyx, default: every hero is black, client's rule) | light (paper)
     imageRatio: aspect class of the split photo frame (default aspect-[4/5]); match it to the photo so nothing is cropped
     image:      optional photo. With layout="split" it sits beside the text;
                 with layout="stacked" it runs full width below the heading.
@@ -15,7 +15,7 @@
     'kicker' => null,
     'title' => [],
     'intro' => null,
-    'tone' => 'light',
+    'tone' => 'dark',
     'image' => null,
     'imageAlt' => '',
     'layout' => 'split',
@@ -32,14 +32,14 @@
 
 <section {{ $attributes->class([
     'page-hero',
-    'bg-onyx text-bone' => $dark,
+    'bg-onyx text-on-dark' => $dark,
     'bg-paper text-ink' => ! $dark,
 ]) }} aria-labelledby="page-title">
     <x-common.section-container :class="Arr::toCssClasses([
         'grid items-center gap-[clamp(40px,6vw,96px)]',
         'md:grid-cols-[1.05fr_1fr]' => $split,
     ])">
-        <div @class(['page-hero-copy', 'mx-auto max-w-[860px] text-center' => $center, 'max-w-[760px]' => ! $center && ! $split])>
+        <div @class(['page-hero-copy', 'mx-auto max-w-[860px] text-center' => $center, 'max-w-[980px]' => ! $center && ! $split])>
             @if ($breadcrumbs)
                 <x-common.breadcrumbs :items="$breadcrumbs" :tone="$dark ? 'dark' : 'light'" :class="Arr::toCssClasses(['mb-[clamp(34px,5vw,60px)]', 'justify-center' => $center])" />
             @endif
@@ -53,14 +53,14 @@
                 as="h1"
                 id="page-title"
                 size="text-page"
-                :class="Arr::toCssClasses(['mt-[22px]', '[&_em]:text-bronze' => ! $dark])"
+                class="mt-[22px]"
             />
 
             @if ($intro)
                 <x-common.reveal as="p" :delay="0.25" :class="Arr::toCssClasses([
                     'page-hero-intro mt-7 max-w-[600px]',
                     'mx-auto' => $center,
-                    'text-mute-light' => $dark,
+                    'text-on-dark' => $dark,
                     'text-ink-soft' => ! $dark,
                 ])">{{ $intro }}</x-common.reveal>
             @endif

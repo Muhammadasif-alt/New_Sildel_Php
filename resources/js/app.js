@@ -1,6 +1,7 @@
 import { inView } from './lib/in-view';
 import { initCursor } from './modules/cursor';
 import { initForms } from './modules/forms';
+import initGalleries from './modules/gallery';
 import { initHeader } from './modules/header';
 import { initHeroSlideshow } from './modules/hero-slideshow';
 import { initPreloader } from './modules/preloader';
@@ -18,7 +19,6 @@ const lazyModules = {
     '[data-counter]': () => import('./modules/counter'),
     '[data-parallax]': () => import('./modules/parallax'),
     '[data-video]': () => import('./modules/video'),
-    '[data-gallery]': () => import('./modules/gallery'),
     '[data-filter]': () => import('./modules/filter'),
     '[data-flipbook]': () => import('./modules/flipbook'),
 };
@@ -47,6 +47,8 @@ function boot() {
     initHeroSlideshow();
     initToasts();
     initForms();
+    // The product stage is the first thing on the page, so it is wired up straight away.
+    initGalleries([...document.querySelectorAll('[data-gallery]')]);
 
     Object.entries(lazyModules).forEach(([selector, loader]) => loadWhenNear(selector, loader));
 

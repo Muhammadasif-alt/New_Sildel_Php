@@ -18,7 +18,7 @@ return [
 
         'our_story' => [
             'seo' => [
-                'title' => 'Our Story | Sildel',
+                'title' => 'Our Story: 40 Years of Genuine Cork Craft | Sildel',
                 'description' => 'More than 40 years devoted to genuine cork. Sildel was born in the heart of the Iberian Peninsula to place cork next to a diamond.',
             ],
             'hero' => [
@@ -82,12 +82,12 @@ return [
 
         'authentic_cork' => [
             'seo' => [
-                'title' => 'Authentic Cork | Sildel',
+                'title' => 'Authentic Cork: Harvested by Hand in Portugal | Sildel',
                 'description' => 'Authentic cork is harvested by hand from living cork oaks, without harming the tree. Discover the forest behind every Sildel treasure.',
             ],
             'hero' => [
                 'kicker' => 'Authentic Cork',
-                'title' => ['The truth belongs to nature,', 'the *engineer of creation*'],
+                'title' => ['The truth', 'belongs to nature,', 'the engineer of creation'],
                 'intro' => 'Authentic cork is a gift from nature, valued for its sustainability and unique beauty.',
                 'image' => 'images/sildel/pages/authentic-cork-bark.webp',
                 'image_alt' => 'A raw piece of authentic cork bark',
@@ -143,7 +143,7 @@ return [
 
         'you_think_cork' => [
             'seo' => [
-                'title' => 'You Think Cork | Sildel',
+                'title' => 'You Think Cork: Cork Partnerships for Brands | Sildel',
                 'description' => 'Partner with Sildel to innovate with authentic cork: product development, sustainable solutions and bespoke projects for brands, designers and architects.',
             ],
             'hero' => [
@@ -264,7 +264,7 @@ return [
 
         'treasures' => [
             'seo' => [
-                'title' => 'Treasures | Sildel',
+                'title' => 'Cork Lamps, Tables, Mirrors and Sculptures | Sildel',
                 'description' => 'Sculptural pieces, lighting, furniture and mirrors handcrafted from authentic Portuguese cork. Every piece is unique.',
             ],
             'hero' => [
@@ -272,6 +272,7 @@ return [
                 'title' => ['We do not sell products.', 'We create *treasures.*'],
                 'intro' => 'Lamps, tables, mirrors, sculptures, vases and candle holders, each made by hand in Portugal from genuine cork. No two pieces are identical.',
             ],
+            'list_heading' => 'All cork pieces',
             'filter_label' => 'Filter by category',
             'all' => 'All pieces',
             'count' => ':count pieces',
@@ -307,7 +308,7 @@ return [
 
         'journal' => [
             'seo' => [
-                'title' => 'Journal | Sildel',
+                'title' => 'Journal: Cork Design, Craft and Interiors | Sildel',
                 'description' => 'Explore the world of cork: sustainable design trends, the art of craftsmanship and the stories behind Sildel.',
             ],
             'hero' => [
@@ -321,6 +322,7 @@ return [
             'minutes' => ':count min read',
             'faq' => 'Questions and answers',
             'page_title' => 'Page :page',
+            'list_heading' => 'All articles',
             'pagination_label' => 'Journal pages',
             'previous' => 'Previous',
             'next' => 'Next',
@@ -328,25 +330,72 @@ return [
 
         'press' => [
             'seo' => [
-                'title' => 'Press | Sildel',
-                'description' => 'Sildel in Vogue, Mobiliário em Notícia and Camden House.',
+                'title' => 'Sildel in the Press: Cork Art in Vogue and More',
+                'description' => 'Sildel in the press: features in Vogue, Mobiliário em Notícia and Camden House on our handcrafted Portuguese cork art, lighting and furniture.',
             ],
             'hero' => [
                 'kicker' => 'Press',
                 'title' => ['Sildel in the', '*press*'],
                 'intro' => 'Our treasures, as seen in the pages of the magazines that follow design and interiors.',
             ],
+            // One row per feature: clipping on one side, the story on the other (sides alternate).
             // pdf (optional, relative to /public): opens as a page-turning flipbook. Without it the clipping opens enlarged.
+            // headline/text describe what the magazine actually printed (checked against the PDFs and clippings).
             'items' => [
-                ['publication' => 'Mobiliário em Notícia', 'date' => "April '23", 'image' => 'images/sildel/press/mobiliario-em-noticia-april.webp', 'pdf' => 'files/press/mobiliario-em-noticia-155-april-2023.pdf'],
-                ['publication' => 'Camden House', 'date' => "January '23", 'image' => 'images/sildel/press/camden-house.webp', 'pdf' => 'files/press/camden-house-january-2023.pdf'],
-                ['publication' => 'Vogue', 'date' => "October '22", 'image' => 'images/sildel/press/vogue-october-2.webp'],
-                ['publication' => 'Mobiliário em Notícia', 'date' => "October '22", 'image' => 'images/sildel/press/mobiliario-em-noticia-1.webp'],
-                ['publication' => 'Vogue', 'date' => "September '22", 'image' => 'images/sildel/press/vogue-september.webp'],
-                ['publication' => 'Vogue', 'date' => "August '22", 'image' => 'images/sildel/press/vogue-august.webp', 'pdf' => 'files/press/vogue-august-2022.pdf'],
-                ['publication' => 'Mobiliário em Notícia', 'date' => "June '22", 'image' => 'images/sildel/press/mobiliario-em-noticia-june.webp', 'pdf' => 'files/press/mobiliario-em-noticia-150-june-2022.pdf'],
-                ['publication' => 'Mobiliário em Notícia', 'date' => "April '22", 'image' => 'images/sildel/press/mobiliario-em-noticia.webp'],
-                ['publication' => 'Mobiliário em Notícia', 'date' => "February '22", 'image' => 'images/sildel/press/mobiliario-em-noticia-february.webp', 'pdf' => 'files/press/mobiliario-em-noticia-148-february-2022.pdf'],
+                [
+                    'publication' => 'Mobiliário em Notícia', 'date' => "April '23", 'issue' => 'Issue 155',
+                    'image' => 'images/sildel/press/mobiliario-em-noticia.webp', 'pdf' => 'files/press/mobiliario-em-noticia-155-april-2023.pdf',
+                    'headline' => 'Alexis, where cork pierces the glass',
+                    'text' => 'The Portuguese design magazine presented our Alexis table in its new products pages. It explains how the bark is taken from the tree in one lengthwise cut, how wires hold that cut closed, and how the cork rises through the glass top to become a stand for cups.',
+                ],
+                [
+                    'publication' => 'Camden House', 'date' => "January '23",
+                    'image' => 'images/sildel/press/camden-house.webp', 'pdf' => 'files/press/camden-house-january-2023.pdf',
+                    'headline' => 'Cork is a matter of love',
+                    'text' => 'A full page in Camden House shows our Crescent pendant light above a gilded mirror at the top of a grand staircase. Beside it, our own words: more than forty years spent only with cork, and no secret formula behind it.',
+                ],
+                [
+                    'publication' => 'Vogue', 'date' => "October '22",
+                    'image' => 'images/sildel/press/vogue-october-2.webp',
+                    'headline' => 'First in Vogue\'s Autumnal Abode',
+                    'text' => 'Sildel opens the Autumnal Abode selection of British Vogue, with a sculpted cork bowl. Vogue describes four decades of crafting cork into elegant interior decor, every piece unique and made without cutting down a single tree.',
+                ],
+                [
+                    'publication' => 'Mobiliário em Notícia', 'date' => "October '22", 'issue' => 'Issue 152',
+                    'image' => 'images/sildel/press/mobiliario-em-noticia-1.webp',
+                    'headline' => 'The Eclipse table lamp',
+                    'text' => 'Our Eclipse table lamps, cork columns set on a solid base, appear among the new pieces chosen by the magazine for its September and October issue.',
+                ],
+                [
+                    'publication' => 'Vogue', 'date' => "September '22",
+                    'image' => 'images/sildel/press/vogue-september.webp',
+                    'headline' => 'In Vogue\'s Nest',
+                    'text' => 'In The Big Fashion Issue, British Vogue includes Sildel in Vogue\'s Nest, its selection of homeware, with a sculpted cork bowl and a note on our sustainable way of working.',
+                ],
+                [
+                    'publication' => 'Vogue', 'date' => "August '22",
+                    'image' => 'images/sildel/press/vogue-august.webp', 'pdf' => 'files/press/vogue-august-2022.pdf',
+                    'headline' => 'Maison Vogue',
+                    'text' => 'British Vogue features Sildel in Maison Vogue: "truly unique with its ability to use sustainable materials in an artistic way". The magazine points out that every piece is one of a kind and that no tree is cut down to make it.',
+                ],
+                [
+                    'publication' => 'Mobiliário em Notícia', 'date' => "June '22", 'issue' => 'Issue 150',
+                    'image' => 'images/sildel/press/mobiliario-em-noticia-june.webp', 'pdf' => 'files/press/mobiliario-em-noticia-150-june-2022.pdf',
+                    'headline' => 'Leaf and Shale, light through cork',
+                    'text' => 'Two of our lamps in one issue. The Leaf Collection, named in the singular because its leaves come together in a single piece, "turns into poetry" when light passes between them. A Shale table lamp appears in the lifestyle pages.',
+                ],
+                [
+                    'publication' => 'Mobiliário em Notícia', 'date' => "April '22", 'issue' => 'Issue 149',
+                    'image' => 'images/sildel/press/mobiliario-em-noticia-april.webp',
+                    'headline' => 'Halley, a traveller through space',
+                    'text' => 'The magazine presents our Halley mirror, named after the comet: a round mirror with a cork "tail" that adapts easily to any position in a room.',
+                ],
+                [
+                    'publication' => 'Mobiliário em Notícia', 'date' => "February '22", 'issue' => 'Issue 148',
+                    'image' => 'images/sildel/press/mobiliario-em-noticia-february.webp', 'pdf' => 'files/press/mobiliario-em-noticia-148-february-2022.pdf',
+                    'headline' => 'A rare cork, forty years in the making',
+                    'text' => 'The Carré d\'Or mirror is made from cork that grew for about forty years on the tree, instead of the usual nine. The same issue gives Sildel a page of its own, where we explain why cork is a matter of love, and shows our Hot Spring lamp and Olympia table.',
+                ],
             ],
             'viewer' => [
                 'read' => 'Read the feature',
@@ -370,7 +419,7 @@ return [
 
         'contact' => [
             'seo' => [
-                'title' => 'Contact | Sildel',
+                'title' => 'Contact the Sildel Cork Atelier in Esmoriz, Portugal',
                 'description' => 'Talk to the Sildel atelier in Esmoriz, Portugal: commissions, pieces, partnerships. We reply within one working day.',
             ],
             'hero' => [
@@ -395,7 +444,7 @@ return [
             ],
             'form' => [
                 'kicker' => 'Write to us',
-                'title' => ['Tell us what you', 'have in *mind*'],
+                'title' => ['Tell us', 'what you have in mind'],
             ],
             'faq' => [
                 'kicker' => 'What people ask us',
@@ -407,7 +456,7 @@ return [
 
         'faqs' => [
             'seo' => [
-                'title' => 'FAQs | Sildel',
+                'title' => 'FAQs: Cork Pieces, Commissions and Shipping | Sildel',
                 'description' => 'Answers about authentic cork, our pieces, commissions, care and worldwide shipping.',
             ],
             'hero' => [
@@ -465,7 +514,7 @@ return [
             ],
             'privacy-policy' => [
                 'title' => 'Privacy Policy',
-                'seo' => ['title' => 'Privacy Policy | Sildel', 'description' => 'How Sildel collects, uses and protects your personal data, and our cookies policy.'],
+                'seo' => ['title' => 'Privacy Policy and Cookies | Sildel', 'description' => 'How Sildel collects, uses and protects your personal data, and our cookies policy.'],
             ],
             'kicker' => 'Client Care',
             'updated' => 'Questions about this page? Write to :email.',
@@ -493,7 +542,7 @@ return [
 
         'our_story' => [
             'seo' => [
-                'title' => 'A Nossa História | Sildel',
+                'title' => 'A Nossa História: 40 Anos de Arte em Cortiça | Sildel',
                 'description' => 'Mais de 40 anos dedicados à cortiça autêntica. A Sildel nasceu no coração da Península Ibérica para posicionar a cortiça ao lado de um diamante.',
             ],
             'hero' => [
@@ -550,12 +599,12 @@ return [
 
         'authentic_cork' => [
             'seo' => [
-                'title' => 'Cortiça Autêntica | Sildel',
+                'title' => 'Cortiça Autêntica: Extraída à Mão em Portugal | Sildel',
                 'description' => 'A cortiça autêntica é retirada à mão de sobreiros vivos, sem danificar a árvore. Descubra a floresta por detrás de cada tesouro Sildel.',
             ],
             'hero' => [
                 'kicker' => 'Cortiça Autêntica',
-                'title' => ['A verdade pertence à natureza,', 'a *engenheira da criação*'],
+                'title' => ['A verdade', 'pertence à natureza,', 'a engenheira da criação'],
                 'intro' => 'A cortiça autêntica é um presente da natureza, valorizada pela sua sustentabilidade e beleza única.',
                 'image_alt' => 'Um pedaço de casca de cortiça autêntica em bruto',
             ],
@@ -608,8 +657,8 @@ return [
 
         'you_think_cork' => [
             'seo' => [
-                'title' => 'You Think Cork | Sildel',
-                'description' => 'Seja parceiro da Sildel para inovar com cortiça autêntica: desenvolvimento de produtos, soluções sustentáveis e projetos por medida para marcas, designers e arquitetos.',
+                'title' => 'You Think Cork: Parcerias em Cortiça para Marcas | Sildel',
+                'description' => 'Seja parceiro da Sildel para inovar com cortiça autêntica: desenvolvimento de produto, soluções sustentáveis e projetos por medida para marcas e arquitetos.',
             ],
             'hero' => [
                 'kicker' => 'You Think Cork',
@@ -724,7 +773,7 @@ return [
 
         'treasures' => [
             'seo' => [
-                'title' => 'Tesouros | Sildel',
+                'title' => 'Candeeiros, Mesas, Espelhos e Esculturas em Cortiça | Sildel',
                 'description' => 'Peças escultóricas, iluminação, mobiliário e espelhos feitos à mão em cortiça portuguesa autêntica. Cada peça é única.',
             ],
             'hero' => [
@@ -732,6 +781,7 @@ return [
                 'title' => ['Não vendemos produtos.', 'Criamos *tesouros.*'],
                 'intro' => 'Candeeiros, mesas, espelhos, esculturas, jarras e suportes para velas, feitos à mão em Portugal em cortiça autêntica. Não existem duas peças iguais.',
             ],
+            'list_heading' => 'Todas as peças em cortiça',
             'filter_label' => 'Filtrar por categoria',
             'all' => 'Todas as peças',
             'count' => ':count peças',
@@ -767,7 +817,7 @@ return [
 
         'journal' => [
             'seo' => [
-                'title' => 'Blog | Sildel',
+                'title' => 'Blog: Design, Artesanato e Interiores em Cortiça | Sildel',
                 'description' => 'Explore o mundo da cortiça: tendências de design sustentável, a arte do artesanato e as histórias por detrás da Sildel.',
             ],
             'hero' => [
@@ -781,6 +831,7 @@ return [
             'minutes' => ':count min de leitura',
             'faq' => 'Perguntas e respostas',
             'page_title' => 'Página :page',
+            'list_heading' => 'Todos os artigos',
             'pagination_label' => 'Páginas do blog',
             'previous' => 'Anterior',
             'next' => 'Seguinte',
@@ -788,8 +839,8 @@ return [
 
         'press' => [
             'seo' => [
-                'title' => 'Imprensa | Sildel',
-                'description' => 'A Sildel na Vogue, na Mobiliário em Notícia e na Camden House.',
+                'title' => 'A Sildel na Imprensa: Arte em Cortiça na Vogue e Mais',
+                'description' => 'A Sildel na imprensa: artigos na Vogue, na Mobiliário em Notícia e na Camden House sobre a nossa arte, iluminação e mobiliário em cortiça portuguesa.',
             ],
             'hero' => [
                 'kicker' => 'Imprensa',
@@ -797,15 +848,15 @@ return [
                 'intro' => 'Os nossos tesouros, nas páginas das revistas que acompanham o design e os interiores.',
             ],
             'items' => [
-                ['date' => "Abril '23"],
-                ['date' => "Janeiro '23"],
-                ['date' => "Outubro '22"],
-                ['date' => "Outubro '22"],
-                ['date' => "Setembro '22"],
-                ['date' => "Agosto '22"],
-                ['date' => "Junho '22"],
-                ['date' => "Abril '22"],
-                ['date' => "Fevereiro '22"],
+                ['date' => "Abril '23", 'issue' => 'N.º 155', 'headline' => 'Alexis, onde a cortiça atravessa o vidro', 'text' => 'A revista portuguesa de design apresentou a nossa mesa Alexis nas suas novidades. Explica como a casca é retirada da árvore num corte longitudinal, como os fios unem esse corte e como a cortiça atravessa o tampo de vidro para servir de base a chávenas.'],
+                ['date' => "Janeiro '23", 'headline' => 'Cortiça, uma questão de amor', 'text' => 'Uma página inteira na Camden House mostra o nosso candeeiro de suspensão Crescent por cima de um espelho dourado, no topo de uma grande escadaria. Ao lado, as nossas palavras: mais de quarenta anos dedicados só à cortiça, sem nenhuma fórmula secreta.'],
+                ['date' => "Outubro '22", 'headline' => 'Primeira no Autumnal Abode da Vogue', 'text' => 'A Sildel abre a seleção Autumnal Abode da Vogue britânica, com uma taça esculpida em cortiça. A Vogue descreve quatro décadas a transformar cortiça em decoração elegante, cada peça única e feita sem cortar uma única árvore.'],
+                ['date' => "Outubro '22", 'issue' => 'N.º 152', 'headline' => 'O candeeiro de mesa Eclipse', 'text' => 'Os nossos candeeiros de mesa Eclipse, colunas de cortiça sobre uma base sólida, surgem entre as novidades escolhidas pela revista para a edição de setembro e outubro.'],
+                ['date' => "Setembro '22", 'headline' => 'No Vogue\'s Nest', 'text' => 'Na edição The Big Fashion Issue, a Vogue britânica inclui a Sildel no Vogue\'s Nest, a sua seleção de peças para a casa, com uma taça esculpida em cortiça e uma nota sobre a nossa forma sustentável de trabalhar.'],
+                ['date' => "Agosto '22", 'headline' => 'Maison Vogue', 'text' => 'A Vogue britânica destaca a Sildel no Maison Vogue, "verdadeiramente única na sua capacidade de usar materiais sustentáveis de forma artística". A revista sublinha que cada peça é única e que nenhuma árvore é abatida para a fazer.'],
+                ['date' => "Junho '22", 'issue' => 'N.º 150', 'headline' => 'Leaf e Shale, a luz através da cortiça', 'text' => 'Dois dos nossos candeeiros na mesma edição. A Leaf Collection, com nome no singular porque as suas folhas se unem numa única peça, "transforma-se em poesia" quando a luz passa entre elas. Um candeeiro Shale surge nas páginas de lifestyle.'],
+                ['date' => "Abril '22", 'issue' => 'N.º 149', 'headline' => 'Halley, um viajante do espaço', 'text' => 'A revista apresenta o nosso espelho Halley, com o nome do cometa: um espelho redondo com uma "cauda" em cortiça, que se adapta facilmente a qualquer posição num espaço.'],
+                ['date' => "Fevereiro '22", 'issue' => 'N.º 148', 'headline' => 'Uma cortiça rara, com quarenta anos', 'text' => 'O espelho Carré d\'Or é feito de cortiça que cresceu cerca de quarenta anos na árvore, em vez dos habituais nove. A mesma edição dá à Sildel uma página própria, onde explicamos porque é a cortiça uma questão de amor, e mostra o candeeiro Hot Spring e a mesa Olympia.'],
             ],
             'viewer' => [
                 'read' => 'Ler o artigo',
@@ -829,7 +880,7 @@ return [
 
         'contact' => [
             'seo' => [
-                'title' => 'Contactos | Sildel',
+                'title' => 'Contacte o Atelier de Cortiça Sildel em Esmoriz, Portugal',
                 'description' => 'Fale com o atelier Sildel em Esmoriz, Portugal: encomendas, peças, parcerias. Respondemos no prazo de um dia útil.',
             ],
             'hero' => [
@@ -850,7 +901,7 @@ return [
             ],
             'form' => [
                 'kicker' => 'Escreva-nos',
-                'title' => ['Diga-nos o que', 'tem em *mente*'],
+                'title' => ['Diga-nos', 'o que tem em mente'],
             ],
             'faq' => [
                 'kicker' => 'O que nos perguntam',
@@ -861,7 +912,7 @@ return [
 
         'faqs' => [
             'seo' => [
-                'title' => 'Perguntas Frequentes | Sildel',
+                'title' => 'Perguntas Frequentes: Peças, Encomendas e Envios | Sildel',
                 'description' => 'Respostas sobre a cortiça autêntica, as nossas peças, encomendas, cuidados e envios para todo o mundo.',
             ],
             'hero' => [
@@ -919,7 +970,7 @@ return [
             ],
             'privacy-policy' => [
                 'title' => 'Política de Privacidade',
-                'seo' => ['title' => 'Política de Privacidade | Sildel', 'description' => 'Como a Sildel recolhe, utiliza e protege os seus dados pessoais, e a nossa política de cookies.'],
+                'seo' => ['title' => 'Política de Privacidade e Cookies | Sildel', 'description' => 'Como a Sildel recolhe, utiliza e protege os seus dados pessoais, e a nossa política de cookies.'],
             ],
             'kicker' => 'Apoio ao Cliente',
             'updated' => 'Dúvidas sobre esta página? Escreva para :email.',

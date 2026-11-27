@@ -8,8 +8,9 @@
         :image-alt="$page['hero']['image_alt']"
         image-ratio="aspect-square"
         :breadcrumbs="[[$page['hero']['kicker'], url()->current()]]"
+        tone="dark"
     >
-        <x-ui.button variant="olive" href="#atelier" arrow>{{ $page['form']['kicker'] }}</x-ui.button>
+        <x-ui.button href="#atelier" arrow>{{ $page['form']['kicker'] }}</x-ui.button>
     </x-common.page-hero>
 
     {{-- A network of forward-thinking companies --}}
@@ -20,9 +21,10 @@
                 <img src="{{ asset($page['intro']['image']) }}" alt="{{ $page['intro']['image_alt'] }}" width="1200" height="1200" loading="lazy" decoding="async">
                 <figcaption>{{ $page['intro']['caption'] }}</figcaption>
             </x-common.reveal>
-            <div class="max-w-[560px]">
+            <div class="max-w-[640px]">
                 <x-common.kicker tone="bronze">{{ $page['intro']['kicker'] }}</x-common.kicker>
-                <x-common.mask-heading :lines="$page['intro']['title']" id="network-title" class="mt-[22px] mb-8 [&_em]:text-bronze" />
+                {{-- Slightly smaller than other h2s so "forward-thinking companies" stays on one line. --}}
+                <x-common.mask-heading :lines="$page['intro']['title']" id="network-title" size="text-[clamp(1.9rem,3.3vw,3.1rem)]" class="mt-[22px] mb-8" />
                 <div class="grid gap-5 text-ink-soft">
                     @foreach ($page['intro']['paragraphs'] as $paragraph)
                         <x-common.reveal as="p" :delay="0.08 * $loop->index" :y="18">{{ $paragraph }}</x-common.reveal>
@@ -38,7 +40,7 @@
     </section>
 
     {{-- The Festival Mental trophy: the centrepiece. Intro and facts, then one block per edition. --}}
-    <section class="bg-onyx py-[clamp(68px,8vw,112px)] text-bone" id="trophy" aria-labelledby="trophy-title">
+    <section class="bg-onyx py-[clamp(68px,8vw,112px)] text-on-dark" id="trophy" aria-labelledby="trophy-title">
         <x-common.section-container>
             <div class="partner-head">
                 <div>
@@ -102,7 +104,7 @@
         <x-common.section-container class="grid items-center gap-[clamp(44px,7vw,110px)] md:grid-cols-[1fr_1.1fr]">
             <div class="max-w-[560px]">
                 <x-common.kicker tone="bronze">{{ $page['porcel']['kicker'] }}</x-common.kicker>
-                <x-common.mask-heading :lines="$page['porcel']['title']" id="porcel-title" class="mt-[22px] mb-8 [&_em]:text-bronze" />
+                <x-common.mask-heading :lines="$page['porcel']['title']" id="porcel-title" class="mt-[22px] mb-8" />
                 <div class="grid gap-5 text-ink-soft">
                     @foreach ($page['porcel']['paragraphs'] as $paragraph)
                         <x-common.reveal as="p" :delay="0.08 * $loop->index" :y="18">{{ $paragraph }}</x-common.reveal>
@@ -122,7 +124,7 @@
     </section>
 
     {{-- Corklux: the lighting range made with Lightenjin, one tile per model. --}}
-    <section class="bg-velvet py-[clamp(68px,8vw,112px)] text-bone" id="corklux" aria-labelledby="corklux-title">
+    <section class="bg-velvet py-[clamp(68px,8vw,112px)] text-on-dark" id="corklux" aria-labelledby="corklux-title">
         <x-common.section-container>
             <div class="partner-head">
                 <div>
@@ -142,7 +144,7 @@
                             <x-common.cork-image :src="$item['image']" :alt="$item['image_alt']" variant="dark" class="collab-media corklux-media aspect-[4/3] w-full" sizes="(min-width: 900px) 22vw, 45vw" />
                         </div>
                         <h3 class="mt-5 text-[1.5rem]">{{ $item['name'] }}</h3>
-                        <p class="mt-2 text-mute-light">{{ $item['text'] }}</p>
+                        <p class="mt-2 text-on-dark">{{ $item['text'] }}</p>
                     </x-common.reveal>
                 @endforeach
             </ul>
@@ -154,7 +156,7 @@
         <x-common.section-container>
             <div class="mx-auto mb-[clamp(52px,6vw,84px)] max-w-[760px] text-center">
                 <x-common.kicker tone="bronze" lines="both" align="center">{{ $page['services']['kicker'] }}</x-common.kicker>
-                <x-common.mask-heading :lines="$page['services']['title']" id="services-title" class="mt-[22px] [&_em]:text-bronze" />
+                <x-common.mask-heading :lines="$page['services']['title']" id="services-title" class="mt-[22px]" />
             </div>
             <ol class="grid gap-6 md:grid-cols-3" role="list">
                 @foreach ($page['services']['items'] as $item)

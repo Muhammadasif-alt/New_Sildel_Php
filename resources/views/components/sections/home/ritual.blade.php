@@ -9,7 +9,7 @@
     <x-common.section-container>
         <div class="mx-auto mb-[clamp(56px,7vw,90px)] max-w-[760px] text-center">
             <x-common.kicker lines="both" align="center" tone="bronze">{{ $content['kicker'] }}</x-common.kicker>
-            <x-common.mask-heading :lines="$content['title']" id="ritual-title" class="mt-6 text-ink [&_em]:text-bronze" />
+            <x-common.mask-heading :lines="$content['title']" id="ritual-title" class="mt-6 text-ink" />
         </div>
 
         <div class="grid gap-[clamp(24px,3vw,40px)] md:grid-cols-3">

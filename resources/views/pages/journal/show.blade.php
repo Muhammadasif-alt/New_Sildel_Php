@@ -43,7 +43,7 @@
 
 <x-layouts.site
     :title="($article->seoTitle ?? $article->title).' | '.$site->name"
-    :description="$article->excerpt"
+    :description="\Illuminate\Support\Str::limit($article->excerpt, 155)"
     :image="$article->image ? asset($article->image) : null"
     :image-width="$coverWidth"
     :image-height="$coverHeight"
@@ -57,9 +57,10 @@
     @endpush
 
     <article class="bg-paper text-ink" aria-labelledby="page-title">
-        <header class="pt-[calc(var(--header-h)+clamp(28px,4vw,48px))]">
+        {{-- Black header, like every hero on the site; the article itself stays on white. --}}
+        <header class="article-hero bg-onyx [--heading-color:var(--color-on-dark)] pt-[calc(var(--header-h)+clamp(28px,4vw,48px))] pb-[clamp(44px,6vw,80px)] text-on-dark">
             <x-common.section-container class="max-w-[1000px]">
-                <x-common.breadcrumbs :items="[[$page['hero']['kicker'], $site->route('journal.index')], [$article->title, $article->url]]" class="mb-[clamp(40px,6vw,80px)]" />
+                <x-common.breadcrumbs :items="[[$page['hero']['kicker'], $site->route('journal.index')], [$article->title, $article->url]]" tone="dark" class="mb-[clamp(40px,6vw,80px)]" />
                 <p class="journal-meta mt-0">
                     <span>{{ $article->topic }}</span>
                     <i aria-hidden="true"></i>
@@ -68,7 +69,7 @@
                     <span>{{ str_replace(':count', $article->readingMinutes(), $page['minutes']) }}</span>
                 </p>
                 <h1 id="page-title" class="mt-6 text-[clamp(2.5rem,5.4vw,4.8rem)] leading-[1.05]">{{ $article->title }}</h1>
-                <p class="mt-7 max-w-[720px] text-[1.1rem] text-ink-soft">{{ $article->excerpt }}</p>
+                <p class="mt-7 max-w-[720px] text-[1.1rem] text-on-dark">{{ $article->excerpt }}</p>
             </x-common.section-container>
 
             <x-common.section-container class="mt-[clamp(44px,6vw,80px)] max-w-[1200px]">

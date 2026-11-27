@@ -1,5 +1,6 @@
 {{--
-    layout/footer: logo with about text and socials, link columns, giant outline wordmark, legal bar.
+    layout/footer: logo with about text and socials, link columns (Maison, Client Care), a Contact
+    column (phone, email, address), legal bar (the giant gold wordmark is switched off, see below).
     newsletter: true adds the "Be the first to discover" signup row on top (off by client request;
     the form and /newsletter route remain available).
 --}}
@@ -23,7 +24,7 @@
                 <a href="{{ $site->homeUrl() }}" class="inline-block text-snow">
                     <x-common.logo :label="$site->name.', '.$site->tagline" style="--logo-h: 58px" />
                 </a>
-                <p class="mt-[26px] max-w-[320px] text-[0.92rem] leading-[1.75] text-parchment/80">{{ $site->footer['about'] }}</p>
+                <p class="mt-[26px] max-w-[320px] text-[0.92rem] leading-[1.75] text-on-dark">{{ $site->footer['about'] }}</p>
                 <ul class="mt-[30px] flex gap-3" role="list">
                     @foreach ($site->socials as $social)
                         <li>
@@ -38,7 +39,7 @@
             @foreach ($site->footerNav as $group)
                 <nav aria-labelledby="footer-nav-{{ $loop->index }}">
                     <h2 id="footer-nav-{{ $loop->index }}" class="footer-heading">{{ $group->title }}</h2>
-                    <ul class="grid gap-[13px] text-[0.92rem] text-parchment/80" role="list">
+                    <ul class="grid gap-[13px] text-[0.92rem] text-on-dark" role="list">
                         @foreach ($group->links as $link)
                             <li>
                                 <a
@@ -51,15 +52,32 @@
                     </ul>
                 </nav>
             @endforeach
+
+            {{-- Contact: phone, email and the atelier address, one per row. --}}
+            <div>
+                <h2 class="footer-heading">{{ $site->footer['contact_title'] ?? 'Contact' }}</h2>
+                <ul class="grid gap-[13px] text-[0.92rem] text-on-dark" role="list">
+                    <li><a href="{{ $site->contact->phoneHref }}" class="transition-colors duration-300 hover:text-gold">{{ $site->contact->phone }}</a></li>
+                    <li><a href="mailto:{{ $site->contact->email }}" class="transition-colors duration-300 hover:text-gold">{{ $site->contact->email }}</a></li>
+                    <li>
+                        <a href="{{ $site->contact->mapUrl() }}" class="transition-colors duration-300 hover:text-gold" target="_blank" rel="noopener">
+                            <address class="not-italic">{{ $site->contact->street }}<br>{{ $site->contact->cityLine() }}</address>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </x-common.section-container>
 
+    {{-- Giant gold lynx + SILDEL wordmark: kept but switched off at the client's request (Nov 2026).
+         To bring it back, delete this Blade comment's opening and closing lines.
     <div class="giant-wordmark" aria-hidden="true">
         <x-common.emblem class="giant-wordmark-lynx" />
         <span>{{ mb_strtoupper($site->name) }}</span>
     </div>
+    --}}
 
-    <x-common.section-container class="flex flex-wrap justify-between gap-[14px] border-t border-line py-6 text-[0.66rem] tracking-[0.2em] text-mute-light uppercase">
+    <x-common.section-container class="flex flex-wrap justify-between gap-[14px] border-t border-line py-6 text-[0.72rem] tracking-[0.2em] text-on-dark uppercase">
         <span>{{ str_replace(':year', date('Y'), $site->footer['copyright']) }}</span>
         <span>{{ $site->footer['made_in'] }}</span>
     </x-common.section-container>

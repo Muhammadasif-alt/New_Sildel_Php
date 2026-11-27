@@ -28,6 +28,8 @@
     />
 
     <section class="bg-bone py-[clamp(70px,9vw,130px)] text-ink">
+        {{-- Heading for the list (screen readers and search engines): keeps the order h1, h2, h3. --}}
+        <h2 class="sr-only">{{ $page['list_heading'] }}</h2>
         @if ($rest)
             <x-common.section-container as="ul" class="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" role="list">
                 @foreach ($rest as $article)

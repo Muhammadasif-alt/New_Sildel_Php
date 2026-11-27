@@ -1,0 +1,111 @@
+{
+    "about": "Black-background product photography for the product page stage, from the client's own studio shoot (Fundo_PRETO folders). Each product lists one or more folders under sourceRoot, or {\"live\": folder} for the cut-out photos downloaded from sildel.pt (source-assets/live-site/products/<folder>), which are placed on black exactly as they are; only cut-outs and photos already shot on black are used; up to 'max' photos are picked, spread evenly across the folders' files (interleaved when there are several folders). Photos are only resized, never retouched. Built by scripts/optimize-treasures-black.mjs into outputRoot/<slug>/NN.webp and tNN.webp. 'skip' lists source files (relative to sourceRoot) that never go on the stage, e.g. a base photographed on its own.",
+    "sourceRoot": "source-assets/wetransfer_fotos-produto_2026-05-25_1128/FOTOS PRODUTO",
+    "outputRoot": "public/images/sildel/treasures-black",
+    "max": 8,
+    "skip": [
+        "ISLAND/Fundo_PRETO/_MGL0556.jpg"
+    ],
+    "products": {
+        "abyss": [
+            "ABYSS/Fundo_PRETO"
+        ],
+        "belize": [
+            "BELIZE fp/Fundo_PRETO"
+        ],
+        "carre-dor": [
+            "CARRÉ D'OR fp/Fundo_PRETO/Vertical",
+            "CARRÉ D'OR fp/Fundo_PRETO/Horizontal"
+        ],
+        "crescent": [
+            "CRESCENT ' S/CRESCENT 1330x300mm/Fundo Preto"
+        ],
+        "eclipse-copper": [
+            "ECLIPSE/Fundo_PRETO/copper/Candeeiro 01"
+        ],
+        "eclipse-silver": [
+            "ECLIPSE/Fundo_PRETO/silver/Candeeiro 01"
+        ],
+        "equilibrium": [
+            "EQUILIBRIUM/Fundo_PRETO"
+        ],
+        "fireflies": [
+            "FIREFLIES/Fundo_PRETO"
+        ],
+        "halley": [
+            "HALLEY 600X300mm/Fundo_PRETO/lado A",
+            "HALLEY 600X300mm/Fundo_PRETO/lado B"
+        ],
+        "horizon": [
+            "HORIZON/Fundo_PRETO"
+        ],
+        "hot-spring": [
+            "HOT SPRING COLLECTION/Fundo_PRETO_Conj 10"
+        ],
+        "island": [
+            "ISLAND/Fundo_PRETO"
+        ],
+        "leaf-brown": [
+            "LEAF COLLECTION/Fundo_PRETO/Cor Castanha/Candeeiro 01/Com Luz",
+            "LEAF COLLECTION/Fundo_PRETO/Cor Castanha/Candeeiro 01/Sem Luz"
+        ],
+        "leaf-golden": [
+            "LEAF COLLECTION/Fundo_PRETO/Cor Dourada/Candeeiro 01/Com Luz",
+            "LEAF COLLECTION/Fundo_PRETO/Cor Dourada/Candeeiro 01/Sem Luz"
+        ],
+        "olympia": [
+            "OLYMPIA/Fundo_PRETO"
+        ],
+        "oscar": [
+            "ÓSCAR/Fundo_PRETO"
+        ],
+        "shale": [
+            "SHALE COLLECTION_flower/Fundo_PRETO"
+        ],
+        "shale-belly-red": [
+            "SHALE COLLECTION_red/Fundo_PRETO/Candeeiro 01/Com Luz",
+            "SHALE COLLECTION_red/Fundo_PRETO/Candeeiro 01/Sem Luz"
+        ],
+        "shale-belly-silver": [
+            "SHALE COLLECTION_silver/Fundo_PRETO/Candeeiro 01/Com Luz",
+            "SHALE COLLECTION_silver/Fundo_PRETO/Candeeiro 01/Sem Luz"
+        ],
+        "shale-coast": [
+            "SHALE COLLECTION_grey/Fundo_PRETO/Candeeiro 01/Com Luz",
+            "SHALE COLLECTION_grey/Fundo_PRETO/Candeeiro 01/Sem Luz"
+        ],
+        "shell": [
+            "SHELL/Fundo_PRETO"
+        ],
+        "side-by-side": [
+            "SIDE by SIDE/Fundo_PRETO/Lado A"
+        ],
+        "alexis": {
+            "live": "alexis"
+        },
+        "bond": {
+            "live": "bond"
+        },
+        "bonfire": {
+            "live": "bonfire"
+        },
+        "gibraltar": {
+            "live": "gibraltar"
+        },
+        "granada": {
+            "live": "granada"
+        },
+        "marlin": {
+            "live": "marlin"
+        },
+        "pearl": {
+            "live": "pearl"
+        },
+        "vitaqua": {
+            "live": "vitaqua"
+        },
+        "vitavele": {
+            "live": "vitavele"
+        }
+    }
+}

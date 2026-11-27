@@ -15,18 +15,18 @@
     ];
 @endphp
 
-<section id="{{ $content['id'] }}" class="border-b border-line bg-truffle py-[clamp(72px,8vw,112px)] text-bone" aria-labelledby="{{ $content['id'] }}-title">
+<section id="{{ $content['id'] }}" class="border-b border-line bg-truffle py-[clamp(72px,8vw,112px)] text-on-dark" aria-labelledby="{{ $content['id'] }}-title">
     <x-common.section-container class="grid items-center gap-[clamp(50px,8vw,120px)] md:grid-cols-[1fr_1.15fr]">
         <div>
             <x-common.kicker>{{ $content['kicker'] }}</x-common.kicker>
             <x-common.mask-heading :lines="$content['title']" id="{{ $content['id'] }}-title" class="mt-6 mb-[30px]" />
-            <p class="max-w-[430px] text-mute-light">{{ $content['intro'] }}</p>
+            <p class="max-w-[430px] text-on-dark">{{ $content['intro'] }}</p>
 
             <address class="mt-14 not-italic">
                 <dl>
                     @foreach ($rows as $row)
                         <div class="grid gap-1 border-t border-line py-[22px] last:border-b sm:grid-cols-[120px_1fr] sm:gap-0">
-                            <dt class="caps pt-1.5 text-[0.6rem] tracking-[0.34em] text-mute-light">{{ $row['label'] }}</dt>
+                            <dt class="caps pt-1.5 text-[0.72rem] tracking-[0.34em] text-on-dark">{{ $row['label'] }}</dt>
                             <dd class="font-serif text-[1.35rem] leading-[1.4]">
                                 @if ($row['href'])
                                     <a href="{{ $row['href'] }}" class="transition-colors duration-300 hover:text-gold">{{ $row['value'] }}</a>

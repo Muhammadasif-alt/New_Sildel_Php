@@ -1,12 +1,18 @@
 {{--
     Product page, one template for every piece in config/treasures.php.
-    Gallery on the left, a sticky column with the story, the enquiry button and the
-    specifications on the right; "You may also like" underneath. No prices: every piece
+    A full-bleed stage of photographs (sections/treasures/gallery), then the name and story on the left and the assurances and specifications on the right; "You may also like" underneath. No prices: every piece
     is sold through a personal enquiry (the button opens the contact form with the subject filled in).
 --}}
 @php
     /** @var \App\Data\Product $product */
     $enquiry = $site->route('contact').'?subject='.rawurlencode(str_replace(':name', $product->name, $labels['enquiry_subject'])).'#atelier';
+    // Search title: "Marlin: Sculpture in authentic cork and white marble | Sildel", or without the
+    // material when that runs past 60 characters.
+    $material = mb_strtolower(mb_substr($product->subtitle, 0, 1)).mb_substr($product->subtitle, 1);
+    $seoTitle = $product->name.': '.$product->kind().' '.($site->locale === 'pt' ? 'em' : 'in').' '.$material.' | '.$site->name;
+    if (mb_strlen($seoTitle) > 60) {
+        $seoTitle = $product->name.': '.$product->kind().' | '.$site->name;
+    }
     $schema = [
         '@context' => 'https://schema.org',
         '@type' => 'Product',
@@ -21,7 +27,7 @@
 @endphp
 
 <x-layouts.site
-    :title="$product->name.' | '.$treasures['hero']['kicker'].' | '.$site->name"
+    :title="$seoTitle"
     :description="\Illuminate\Support\Str::limit($product->summary ?? $product->description[0] ?? $product->subtitle, 155)"
     :image="$product->image ? asset($product->image) : null"
     :preloader="false"
@@ -30,17 +36,20 @@
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="product-page bg-snow pt-[calc(var(--header-h)+clamp(28px,4vw,48px))] pb-[clamp(64px,7.5vw,100px)] text-ink" aria-labelledby="page-title">
+    {{-- Stage: photographs edge to edge, black ones first, nothing written over them. --}}
+    <section class="product-hero bg-snow pt-(--header-h)" aria-label="{{ str_replace(':name', $product->name, $labels['gallery']) }}">
+        <x-sections.treasures.gallery :product="$product" :labels="$labels" />
+    </section>
+
+    <section class="product-page bg-snow pt-[clamp(40px,5vw,72px)] pb-[clamp(64px,7.5vw,100px)] text-ink" aria-labelledby="page-title">
         <x-common.section-container>
             <x-common.breadcrumbs :items="[
                 [$treasures['hero']['kicker'], $site->route('treasures.index')],
                 [$product->categoryLabel, $site->route('treasures.index').'?category='.$product->category],
                 [$product->name, $product->url],
-            ]" class="mb-[clamp(24px,3vw,40px)]" />
+            ]" class="mb-[clamp(28px,3.5vw,48px)]" />
 
-            <div class="grid gap-[clamp(40px,6vw,90px)] md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-                <x-sections.treasures.gallery :product="$product" :labels="$labels" />
-
+            <div class="grid gap-[clamp(40px,6vw,90px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <div class="product-summary">
                     <x-common.kicker tone="bronze">{{ $product->kind() }}</x-common.kicker>
                     <h1 id="page-title" class="mt-5 text-[clamp(2.8rem,5vw,4.6rem)] leading-none">{{ $product->name }}</h1>
@@ -50,23 +59,9 @@
                     @endif
                     <p class="caps mt-5 text-ink-soft">{{ $product->subtitle }}</p>
 
-                    @if ($product->exclusive || $product->tag)
-                        <div class="mt-6 flex flex-wrap gap-2.5">
-                            @if ($product->exclusive)
-                                <span class="product-badge">
-                                    <x-common.emblem class="size-4" />
-                                    {{ $labels['exclusive'] }}
-                                </span>
-                            @endif
-                            @if ($product->tag)
-                                <span @class(['product-badge', 'product-badge-sage' => $product->tagTone === 'sage'])>{{ $product->tag }}</span>
-                            @endif
-                        </div>
-                    @endif
-
                     <div class="product-story mt-9 grid gap-5 text-ink-soft">
                         @if ($product->lead)
-                            <p class="font-serif text-[1.6rem] leading-snug text-ink italic">{{ $product->lead }}</p>
+                            <p class="font-serif text-[1.5rem] leading-snug font-light text-ink">{{ $product->lead }}</p>
                         @endif
                         @foreach ($product->description as $paragraph)
                             <p>{{ $paragraph }}</p>
@@ -78,8 +73,10 @@
                         <x-ui.button variant="olive" :href="$enquiry" arrow>{{ $labels['enquire'] }}</x-ui.button>
                         <a href="{{ $site->contact->phoneHref }}" class="caps text-ink-soft transition-colors hover:text-bronze-ink">{{ $site->contact->phone }}</a>
                     </div>
+                </div>
 
-                    <ul class="product-assurances mt-9" role="list">
+                <div>
+                    <ul class="product-assurances" role="list">
                         <li>
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-3.6 4.2-6 7.3-6 10a6 6 0 0 0 12 0c0-2.7-2.4-5.8-6-10Z" /></svg>
                             <span>{{ $labels['one_of_a_kind'] }}</span>

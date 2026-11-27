@@ -30,7 +30,7 @@
 
         <div class="mt-[60px] md:mt-0">
             <x-common.kicker tone="bronze">{{ $content['kicker'] }}</x-common.kicker>
-            <x-common.mask-heading :lines="$content['title']" id="manifesto-title" class="mt-[26px] mb-[38px] text-ink [&_em]:text-bronze" />
+            <x-common.mask-heading :lines="$content['title']" id="manifesto-title" class="mt-[26px] mb-[38px] text-ink" />
 
             @foreach ($content['paragraphs_before'] as $paragraph)
                 <p class="mb-5 max-w-[540px] text-ink-soft">{{ $paragraph }}</p>

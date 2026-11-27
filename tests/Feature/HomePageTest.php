@@ -11,8 +11,9 @@ class HomePageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('<title>Sildel | We Think Cork</title>', false)
-            ->assertSee('Maison of Cork Art')
+            ->assertSee('<title>Sildel | Handcrafted Cork Art and Design from Portugal</title>', false)
+            ->assertSee('FINE ARTS')
+            ->assertSee('WE THINK Genuine Cork')
             ->assertSeeText('We do not sell products. We create treasures.')
             ->assertSee('Shale Coast')
             ->assertSee('We do not kill trees,')

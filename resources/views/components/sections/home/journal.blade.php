@@ -10,7 +10,7 @@
     <x-common.section-container class="mb-[clamp(44px,5vw,70px)] flex flex-wrap items-end justify-between gap-8">
         <div class="max-w-[680px]">
             <x-common.kicker tone="bronze">{{ $content['kicker'] }}</x-common.kicker>
-            <x-common.mask-heading :lines="$content['title']" id="journal-title" class="mt-[22px] text-ink [&_em]:text-bronze" />
+            <x-common.mask-heading :lines="$content['title']" id="journal-title" class="mt-[22px] text-ink" />
             <x-common.reveal as="p" :delay="0.15" class="mt-6 text-ink-soft">{{ $content['intro'] }}</x-common.reveal>
         </div>
         <x-common.reveal>

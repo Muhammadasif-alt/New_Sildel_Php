@@ -48,6 +48,20 @@ return [
         'geo' => ['lat' => 40.95823, 'lng' => -8.64808],
     ],
 
+    // Company facts for the Organization / LocalBusiness schema (layout/structured-data).
+    // Legal name and VAT come from the legal pages; hours match the contact page.
+    'business' => [
+        'legal_name' => 'SILDEL - ARTE E CONCEITO NO MOBILIÁRIO, LDA',
+        'vat_id' => 'PT505184419',
+        'region' => 'Aveiro',
+        'price_range' => '€€€€',
+        'hours' => [
+            ['days' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens' => '10:00', 'closes' => '18:00'],
+        ],
+        'logo' => 'images/sildel/brand/logo-horizontal.png',
+        'languages' => ['English', 'Portuguese'],
+    ],
+
     // Floating WhatsApp button (bottom right). number: international format, digits only.
     // Set 'number' to '' to hide the button.
     'whatsapp' => [
@@ -81,8 +95,8 @@ return [
         'en' => [
 
             'seo' => [
-                'title' => 'Sildel | We Think Cork',
-                'description' => 'Sustainable intemporal art. Exclusive pieces handcrafted from 100% genuine Portuguese cork.',
+                'title' => 'Sildel | Handcrafted Cork Art and Design from Portugal',
+                'description' => 'Sildel creates exclusive lamps, tables, mirrors and sculptures by hand from 100% genuine Portuguese cork. Sustainable intemporal art, made in Esmoriz.',
             ],
 
             'navigation' => [
@@ -109,23 +123,20 @@ return [
                             ['label' => 'Authentic Cork', 'url' => 'route:authentic-cork'],
                             ['label' => 'Treasures', 'url' => 'route:treasures.index'],
                             ['label' => 'Blog', 'url' => 'route:journal.index'],
-                            ['label' => 'Press', 'url' => 'route:press'],
+                            ['label' => 'Contact', 'url' => 'route:contact'],
                         ],
                     ],
                     [
                         'title' => 'Client Care',
                         'links' => [
-                            ['label' => 'Contact', 'url' => 'route:contact'],
                             ['label' => 'FAQs', 'url' => 'route:faqs'],
                             ['label' => 'Shipping and Returns', 'url' => 'route:legal.shipping'],
-                            ['label' => 'Book of Complaints', 'url' => 'https://www.livroreclamacoes.pt/INICIO/'],
-                        ],
-                    ],
-                    [
-                        'title' => 'Legal',
-                        'links' => [
+                            ['label' => 'Press', 'url' => 'route:press'],
                             ['label' => 'Terms and Conditions', 'url' => 'route:legal.terms'],
                             ['label' => 'Privacy Policy', 'url' => 'route:legal.privacy'],
+                            // Hidden for now at the client's request (Nov 2026). Portuguese law expects a link to the
+                            // official complaints book on the site, so restore this line before the site goes live.
+                            // ['label' => 'Book of Complaints', 'url' => 'https://www.livroreclamacoes.pt/INICIO/'],
                         ],
                     ],
                 ],
@@ -155,6 +166,8 @@ return [
                     'placeholder' => 'Your email address',
                     'button' => 'Subscribe',
                 ],
+                // Last footer column: phone, email and address (from 'contact').
+                'contact_title' => 'Contact',
                 'about' => 'Sustainable intemporal art, handcrafted from genuine Portuguese cork in Esmoriz and delivered worldwide.',
                 'copyright' => '© :year Sildel. All rights reserved.',
                 'made_in' => 'Handcrafted in Esmoriz, Portugal',
@@ -169,17 +182,11 @@ return [
             'home' => [
 
                 'hero' => [
-                    'kicker' => 'Maison of Cork Art',
-                    'title' => 'SILDEL',
-                    'tagline' => 'Sustainable Intemporal Art',
+                    'title' => 'FINE ARTS',
                     'intro' => 'Exclusive pieces handcrafted from 100% genuine Portuguese cork. Born in the forest, made to last a lifetime.',
-                    'aside' => 'Sustainable intemporal art, shaped by artisans who honour every grain of the living bark.',
                     'cta' => ['label' => 'Explore Treasures', 'url' => 'route:treasures.index'],
                     'link' => ['label' => 'Our Story', 'url' => 'route:our-story'],
-                    'collection_number' => 'Nº I',
-                    'collection_label' => 'Fine Arts Collection',
-                    'foot_left' => 'Esmoriz, Portugal',
-                    'foot_right' => 'Est. Genuine Cork',
+                    'line' => 'WE THINK Genuine Cork',
                     'badge' => 'Handcrafted in Portugal • Genuine Cork •',
                     'scroll' => 'Scroll',
                     'pause' => 'Pause slideshow',
@@ -209,7 +216,7 @@ return [
 
                 'collection' => [
                     'kicker' => 'The Collection',
-                    'title' => ['Fine Arts,', '*curated treasures*'],
+                    'title' => ['Shaped by hand,', 'made to be kept'],
                     // Plain statement of what Sildel makes.
                     'intro' => 'Sildel is an atelier in Esmoriz, Portugal. We make lamps, tables, mirrors and sculptural pieces by hand from genuine cork. Every piece is one of a kind and sold by personal enquiry.',
                     // White swoosh under the heading, as on the live site (optional).
@@ -351,8 +358,8 @@ return [
         'pt' => [
 
             'seo' => [
-                'title' => 'Sildel | We Think Cork',
-                'description' => 'Arte intemporal sustentável. Peças exclusivas feitas à mão em cortiça portuguesa 100% autêntica.',
+                'title' => 'Sildel | Arte e Design em Cortiça Feitos à Mão em Portugal',
+                'description' => 'A Sildel cria candeeiros, mesas, espelhos e esculturas feitos à mão em cortiça portuguesa 100% autêntica. Arte intemporal sustentável, feita em Esmoriz.',
             ],
 
             'navigation' => [
@@ -379,23 +386,20 @@ return [
                             ['label' => 'Cortiça Autêntica', 'url' => 'route:authentic-cork'],
                             ['label' => 'Tesouros', 'url' => 'route:treasures.index'],
                             ['label' => 'Blog', 'url' => 'route:journal.index'],
-                            ['label' => 'Imprensa', 'url' => 'route:press'],
+                            ['label' => 'Contactos', 'url' => 'route:contact'],
                         ],
                     ],
                     [
                         'title' => 'Apoio ao Cliente',
                         'links' => [
-                            ['label' => 'Contactos', 'url' => 'route:contact'],
                             ['label' => 'Perguntas Frequentes', 'url' => 'route:faqs'],
                             ['label' => 'Envios e Devoluções', 'url' => 'route:legal.shipping'],
-                            ['label' => 'Livro de Reclamações', 'url' => 'https://www.livroreclamacoes.pt/INICIO/'],
-                        ],
-                    ],
-                    [
-                        'title' => 'Legal',
-                        'links' => [
+                            ['label' => 'Imprensa', 'url' => 'route:press'],
                             ['label' => 'Termos e Condições', 'url' => 'route:legal.terms'],
                             ['label' => 'Política de Privacidade', 'url' => 'route:legal.privacy'],
+                            // Hidden for now at the client's request (Nov 2026). Portuguese law expects a link to the
+                            // official complaints book on the site, so restore this line before the site goes live.
+                            // ['label' => 'Livro de Reclamações', 'url' => 'https://www.livroreclamacoes.pt/INICIO/'],
                         ],
                     ],
                 ],
@@ -407,6 +411,8 @@ return [
                     'placeholder' => 'O seu endereço de email',
                     'button' => 'Subscrever',
                 ],
+                // Last footer column: phone, email and address (from 'contact').
+                'contact_title' => 'Contactos',
                 'about' => 'Arte intemporal sustentável, feita à mão em cortiça portuguesa autêntica em Esmoriz e enviada para todo o mundo.',
                 'copyright' => '© :year Sildel. Todos os direitos reservados.',
                 'made_in' => 'Feito à mão em Esmoriz, Portugal',
@@ -421,14 +427,9 @@ return [
             'home' => [
 
                 'hero' => [
-                    'kicker' => 'Maison de Arte em Cortiça',
-                    'tagline' => 'Arte Intemporal Sustentável',
                     'intro' => 'Peças exclusivas feitas à mão em cortiça portuguesa 100% autêntica. Nascidas na floresta, feitas para durar uma vida.',
-                    'aside' => 'Arte intemporal sustentável, moldada por artesãos que honram cada veio da casca viva.',
                     'cta' => ['label' => 'Explorar Tesouros', 'url' => 'route:treasures.index'],
                     'link' => ['label' => 'Nossa História', 'url' => 'route:our-story'],
-                    'collection_label' => 'Coleção Fine Arts',
-                    'foot_right' => 'Cortiça Autêntica',
                     'badge' => 'Feito à mão em Portugal • Cortiça Autêntica •',
                     'scroll' => 'Deslizar',
                     'pause' => 'Pausar apresentação',
@@ -458,7 +459,7 @@ return [
 
                 'collection' => [
                     'kicker' => 'A Coleção',
-                    'title' => ['Fine Arts,', '*tesouros escolhidos*'],
+                    'title' => ['Moldados à mão,', 'feitos para ficar'],
                     'intro' => 'A Sildel é um atelier em Esmoriz, Portugal. Fazemos à mão candeeiros, mesas, espelhos e peças escultóricas em cortiça autêntica. Cada peça é única e vendida por contacto pessoal.',
                     'cta' => ['label' => 'Ver Todos os Tesouros', 'url' => 'route:treasures.index'],
                 ],

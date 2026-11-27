@@ -9,7 +9,9 @@
         :breadcrumbs="[[$page['hero']['kicker'], url()->current()]]"
     />
 
-    <section class="treasures-dark bg-onyx pb-[clamp(68px,8vw,108px)] text-bone" data-filter>
+    <section class="treasures-dark bg-onyx pb-[clamp(68px,8vw,108px)] text-on-dark" data-filter>
+        {{-- Heading for the list (screen readers and search engines): keeps the order h1, h2, h3. --}}
+        <h2 class="sr-only">{{ $page['list_heading'] }}</h2>
         <div class="filter-bar">
             <x-common.section-container class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
                 <div class="filter-chips" role="group" aria-label="{{ $page['filter_label'] }}">
@@ -18,7 +20,7 @@
                         <a href="{{ $site->route('treasures.index') }}?category={{ $key }}" @class(['filter-chip', 'is-active' => $active === $key]) data-filter-chip="{{ $key }}" aria-pressed="{{ $active === $key ? 'true' : 'false' }}">{{ $label }}</a>
                     @endforeach
                 </div>
-                <p class="caps text-mute-light" aria-live="polite" data-filter-count data-template="{{ $page['count'] }}">
+                <p class="caps text-on-dark" aria-live="polite" data-filter-count data-template="{{ $page['count'] }}">
                     {{ str_replace(':count', $active ? collect($products)->where('category', $active)->count() : count($products), $page['count']) }}
                 </p>
             </x-common.section-container>

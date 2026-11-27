@@ -10,6 +10,9 @@
     /* Reset Tailwind's default palette so only the Maison palette exists. */
     --color-*: initial;
 
+    /* Text on black and dark sections: plain white, one colour (client's choice, Nov 2026). */
+    --color-on-dark: #ffffff;
+
     /* Darks: one deep, near-neutral family so every dark section reads as a single gallery space */
     --color-onyx: #0b0a09;          /* deepest base */
     --color-truffle: #14120f;       /* dark surface */
@@ -48,10 +51,10 @@
     --color-shadow: rgb(42 34 27 / 0.35);
 
     /* Neutrals */
-    --color-mute: #857a6c;
+    --color-mute: #6e6458;
     --color-mute-light: #a89e8f;
     --color-ink: #171411;           /* text on light surfaces */
-    --color-ink-soft: #5d5247;      /* body copy on light surfaces */
+    --color-ink-soft: #3f372f;      /* body copy on light surfaces (darkened Nov 2026: text read too faint) */
 
     /* Lines and overlays */
     --color-line: rgb(201 180 140 / 0.2);
@@ -69,16 +72,19 @@
 
     /* Typography */
     --font-display: 'Italiana', serif;                                  /* wordmark, large numbers */
-    --font-serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;  /* headings */
+    /* Headings: Manrope Light, the same clean sans as the home hero (client's choice, Nov 2026).
+       Playfair Display is still bundled; put it back here to return to serif headings. */
+    --font-serif: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
     --font-sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;        /* body, UI */
 
-    --text-h2: clamp(2.5rem, 5.2vw, 4.8rem);
+    /* Sized for Manrope Light, which runs wider than the old Playfair headings. */
+    --text-h2: clamp(2.1rem, 3.9vw, 3.7rem);
     --text-h2--line-height: 1.08;
     --text-h2--letter-spacing: 0;
     --text-display: clamp(4rem, 14vw, 13rem);
-    --text-page: clamp(2.9rem, 6.6vw, 6.2rem);
-    --text-page--line-height: 1.02;
-    --text-statement: clamp(2.1rem, 4.2vw, 3.9rem);
+    --text-page: clamp(2.5rem, 4.8vw, 4.6rem);
+    --text-page--line-height: 1.06;
+    --text-statement: clamp(1.9rem, 3.4vw, 3.2rem);
     --text-statement--line-height: 1.28;
 
     /* Motion */

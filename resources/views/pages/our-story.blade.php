@@ -8,13 +8,13 @@
         :intro="$page['hero']['intro']"
         :breadcrumbs="[[$page['hero']['kicker'], url()->current()]]"
     >
-        <x-common.emblem class="mx-auto size-16 text-bone" />
+        <x-common.emblem class="mx-auto size-16 text-on-dark" />
     </x-common.page-hero>
 
     <x-sections.shared.split :content="[...$page['intro'], 'image' => 'images/sildel/pages/our-story-intro.webp', 'image_alt' => $page['intro']['image_alt'] ?? 'White porcelain vase on a sculpted cork base, a Sildel and Porcel piece']" id="story" />
 
     {{-- The lynx: the animal itself, cut out on velvet with a warm glow, beside the text --}}
-    <section class="relative overflow-hidden bg-velvet py-[clamp(72px,8.5vw,120px)] text-bone" aria-labelledby="lynx-title">
+    <section class="relative overflow-hidden bg-velvet py-[clamp(72px,8.5vw,120px)] text-on-dark" aria-labelledby="lynx-title">
         <x-common.section-container class="grid items-center gap-[clamp(48px,8vw,120px)] md:grid-cols-[0.9fr_1.1fr]">
             <x-common.reveal class="lynx-portrait" :y="0">
                 <img src="{{ asset($page['lynx']['image']) }}" alt="{{ $page['lynx']['image_alt'] }}" width="896" height="1300" loading="lazy" decoding="async">
@@ -22,7 +22,7 @@
             <div class="max-w-[600px]">
                 <x-common.kicker>{{ $page['lynx']['kicker'] }}</x-common.kicker>
                 <x-common.mask-heading :lines="$page['lynx']['title']" id="lynx-title" class="mt-[22px] mb-8" />
-                <div class="grid gap-5 text-mute-light">
+                <div class="grid gap-5 text-on-dark">
                     @foreach ($page['lynx']['paragraphs'] as $paragraph)
                         <x-common.reveal as="p" :delay="0.08 * $loop->index" :y="18">{{ $paragraph }}</x-common.reveal>
                     @endforeach

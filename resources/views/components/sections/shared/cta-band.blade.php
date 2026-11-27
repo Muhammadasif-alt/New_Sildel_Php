@@ -14,11 +14,11 @@
 <section {{ $attributes->class([
     'cta-band relative overflow-hidden py-[clamp(68px,8vw,112px)] text-center',
     'bg-paper text-ink' => $light,
-    'bg-onyx text-bone' => $tone === 'dark',
-    'bg-velvet text-bone' => $tone === 'velvet',
+    'bg-onyx text-on-dark' => $tone === 'dark',
+    'bg-velvet text-on-dark' => $tone === 'velvet',
 ]) }}>
     @if ($tone === 'velvet')
-        <x-common.emblem class="cta-band-emblem text-bone" />
+        <x-common.emblem class="cta-band-emblem text-on-dark" />
     @endif
 
     <x-common.section-container class="relative max-w-[900px]">
@@ -26,10 +26,10 @@
             <x-common.kicker lines="both" align="center" :tone="$light ? 'bronze' : 'gold'">{{ $content['kicker'] }}</x-common.kicker>
         @endif
 
-        <x-common.mask-heading :lines="$content['title']" :class="Arr::toCssClasses(['mt-6', '[&_em]:text-bronze' => $light])" />
+        <x-common.mask-heading :lines="$content['title']" :class="Arr::toCssClasses(['mt-6'])" />
 
         @if (! empty($content['text']))
-            <x-common.reveal as="p" :delay="0.15" :class="Arr::toCssClasses(['mx-auto mt-7 max-w-[560px]', 'text-ink-soft' => $light, 'text-mute-light' => ! $light])">{{ $content['text'] }}</x-common.reveal>
+            <x-common.reveal as="p" :delay="0.15" :class="Arr::toCssClasses(['mx-auto mt-7 max-w-[560px]', 'text-ink-soft' => $light, 'text-on-dark' => ! $light])">{{ $content['text'] }}</x-common.reveal>
         @endif
 
         <x-common.reveal :delay="0.25" class="mt-11">

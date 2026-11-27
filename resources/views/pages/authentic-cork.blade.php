@@ -12,9 +12,9 @@
     />
 
     {{-- The material, with three key facts --}}
-    <section class="bg-onyx pb-[clamp(68px,8vw,112px)] text-bone">
+    <section class="bg-onyx pb-[clamp(68px,8vw,112px)] text-on-dark">
         <x-common.section-container class="grid gap-[clamp(48px,7vw,110px)] border-t border-line pt-[clamp(60px,7vw,100px)] md:grid-cols-[1.1fr_1fr]">
-            <div class="grid gap-6 text-[1.05rem] text-mute-light">
+            <div class="grid gap-6 text-[1.05rem] text-on-dark">
                 @foreach ($page['intro']['paragraphs'] as $paragraph)
                     <x-common.reveal as="p" :delay="0.08 * $loop->index" :y="18">{{ $paragraph }}</x-common.reveal>
                 @endforeach
@@ -22,7 +22,7 @@
             <dl class="grid grid-cols-3 gap-6">
                 @foreach ($page['intro']['facts'] as $fact)
                     <x-common.reveal :delay="0.1 * $loop->index" class="flex flex-col-reverse border-t border-line-strong pt-6">
-                        <dt class="caps mt-4 leading-relaxed text-mute-light">{{ $fact['label'] }}</dt>
+                        <dt class="caps mt-4 leading-relaxed text-on-dark">{{ $fact['label'] }}</dt>
                         <dd class="font-display text-[clamp(2.6rem,4.4vw,4rem)] leading-none text-gold">{{ $fact['value'] }}</dd>
                     </x-common.reveal>
                 @endforeach
@@ -31,14 +31,14 @@
     </section>
 
     {{-- The harvest film --}}
-    <section class="bg-velvet py-[clamp(68px,8vw,112px)] text-bone" aria-labelledby="film-title">
+    <section class="bg-velvet py-[clamp(68px,8vw,112px)] text-on-dark" aria-labelledby="film-title">
         <x-common.section-container>
             <div class="mb-[clamp(44px,5vw,72px)] grid items-end gap-8 md:grid-cols-2">
                 <div>
                     <x-common.kicker>{{ $page['film']['kicker'] }}</x-common.kicker>
                     <x-common.mask-heading :lines="$page['film']['title']" id="film-title" class="mt-[22px]" />
                 </div>
-                <x-common.reveal as="p" :delay="0.15" class="max-w-[480px] text-mute-light md:justify-self-end">{{ $page['film']['text'] }}</x-common.reveal>
+                <x-common.reveal as="p" :delay="0.15" class="max-w-[480px] text-on-dark md:justify-self-end">{{ $page['film']['text'] }}</x-common.reveal>
             </div>
             <x-common.reveal class="film-frame">
                 <x-common.video-embed :youtube-id="$page['film']['youtube_id']" :poster="$page['film']['poster']" :title="$page['film']['video_title']" :play-label="$page['film']['play']" />
@@ -52,14 +52,14 @@
     />
 
     {{-- A lung for the planet --}}
-    <section class="climate relative overflow-hidden bg-onyx py-[clamp(72px,8.5vw,120px)] text-bone" aria-labelledby="climate-title">
+    <section class="climate relative overflow-hidden bg-onyx py-[clamp(72px,8.5vw,120px)] text-on-dark" aria-labelledby="climate-title">
         <x-common.section-container>
             <div class="mx-auto max-w-[980px] text-center">
                 <x-common.kicker lines="both" align="center">{{ $page['climate']['kicker'] }}</x-common.kicker>
-                <x-common.reveal as="p" :delay="0.1" class="mx-auto mt-8 max-w-[560px] text-mute-light">{{ $page['climate']['lead'] }}</x-common.reveal>
+                <x-common.reveal as="p" :delay="0.1" class="mx-auto mt-8 max-w-[560px] text-on-dark">{{ $page['climate']['lead'] }}</x-common.reveal>
                 <h2 id="climate-title" class="mt-6">
                     <x-common.reveal as="span" :delay="0.2" class="climate-figure block">{{ $page['climate']['figure'] }}</x-common.reveal>
-                    <x-common.reveal as="span" :delay="0.3" class="mt-4 block font-serif text-[clamp(1.6rem,3vw,2.6rem)] text-gold italic">{{ $page['climate']['unit'] }}</x-common.reveal>
+                    <x-common.reveal as="span" :delay="0.3" class="mt-4 block font-serif text-[clamp(1.6rem,3vw,2.6rem)]">{{ $page['climate']['unit'] }}</x-common.reveal>
                 </h2>
             </div>
 
@@ -79,7 +79,7 @@
                             @endswitch
                         </span>
                         <h3 class="mt-6 text-[1.7rem]">{{ $item['title'] }}</h3>
-                        <p class="mt-3 text-mute-light">{{ $item['text'] }}</p>
+                        <p class="mt-3 text-on-dark">{{ $item['text'] }}</p>
                     </x-common.reveal>
                 @endforeach
             </ul>

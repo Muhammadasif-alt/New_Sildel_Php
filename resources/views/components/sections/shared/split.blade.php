@@ -17,7 +17,7 @@
 <section {{ $attributes->class([
     'py-[clamp(68px,8vw,112px)]',
     match ($tone) { 'bone' => 'bg-bone', 'snow' => 'bg-snow', 'onyx' => 'bg-onyx', 'velvet' => 'bg-velvet', default => 'bg-paper' },
-    'text-bone' => $dark,
+    'text-on-dark' => $dark,
     'text-ink' => ! $dark,
 ]) }} @if ($id) id="{{ $id }}" aria-labelledby="{{ $headingId }}" @endif>
     <x-common.section-container class="grid items-center gap-[clamp(44px,7vw,110px)] md:grid-cols-2">
@@ -26,9 +26,9 @@
                 <x-common.kicker :tone="$dark ? 'gold' : 'bronze'">{{ $content['kicker'] }}</x-common.kicker>
             @endif
             @if (! empty($content['title']))
-                <x-common.mask-heading :lines="$content['title']" :id="$headingId" :class="Arr::toCssClasses(['mt-[22px] mb-8', '[&_em]:text-bronze' => ! $dark])" />
+                <x-common.mask-heading :lines="$content['title']" :id="$headingId" :class="Arr::toCssClasses(['mt-[22px] mb-8'])" />
             @endif
-            <div @class(['grid gap-5', 'text-mute-light' => $dark, 'text-ink-soft' => ! $dark])>
+            <div @class(['grid gap-5', 'text-on-dark' => $dark, 'text-ink-soft' => ! $dark])>
                 @foreach ($content['paragraphs'] ?? [] as $paragraph)
                     <x-common.reveal as="p" :delay="0.08 * $loop->index" :y="18">{{ \App\Support\Markup::inline($paragraph) }}</x-common.reveal>
                 @endforeach

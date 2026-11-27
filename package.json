@@ -7,8 +7,9 @@
         "images": "node scripts/optimize-images.mjs",
         "fonts": "node scripts/copy-fonts.mjs",
         "brand": "node scripts/brand-assets.mjs",
-        "assets": "npm run images && npm run images:treasures && npm run fonts && npm run brand",
-        "images:treasures": "node scripts/optimize-treasures.mjs"
+        "assets": "npm run images && npm run images:treasures && npm run images:treasures-black && npm run fonts && npm run brand",
+        "images:treasures": "node scripts/optimize-treasures.mjs",
+        "images:treasures-black": "node scripts/optimize-treasures-black.mjs"
     },
     "devDependencies": {
         "@fontsource/cormorant-garamond": "^5.3.0",

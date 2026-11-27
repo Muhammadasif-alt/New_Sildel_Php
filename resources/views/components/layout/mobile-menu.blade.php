@@ -15,7 +15,7 @@
     </nav>
 
     <div class="sheet-item mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8" style="--i: {{ count($site->navMobile) }}">
-        <a href="mailto:{{ $site->contact->email }}" class="caps text-mute-light hover:text-gold">{{ $site->contact->email }}</a>
+        <a href="mailto:{{ $site->contact->email }}" class="caps text-on-dark hover:text-gold">{{ $site->contact->email }}</a>
         <x-layout.language-switch :site="$site" />
     </div>
 </x-ui.sheet>

@@ -26,7 +26,7 @@
 
         <div>
             <x-common.kicker tone="bronze">{{ $content['kicker'] }}</x-common.kicker>
-            <x-common.mask-heading :lines="$content['title']" id="interiors-title" class="mt-[22px] mb-7 text-ink [&_em]:text-bronze" />
+            <x-common.mask-heading :lines="$content['title']" id="interiors-title" class="mt-[22px] mb-7 text-ink" />
             <p class="max-w-[500px] text-ink-soft">{{ $content['text'] }}</p>
 
             <ul class="mt-[30px] mb-11 grid gap-4" role="list">

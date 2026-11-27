@@ -2,20 +2,49 @@
 @layer components {
     /* ---------- Hero ---------- */
     .hero {
-        background: radial-gradient(ellipse at 20% 55%, var(--color-ember) 0%, var(--color-onyx) 60%);
+        background: var(--color-velvet); /* pure black, no glow (client) */
     }
 
     .hero-visual {
         background: var(--color-velvet);
     }
 
-    .hero-wordmark {
-        font-family: var(--font-display);
-        font-size: clamp(3.6rem, 9vw, 8.6rem);
-        font-weight: 400;
-        line-height: 0.95;
-        letter-spacing: 0.16em;
-        color: var(--color-bone);
+    /* "FINE ARTS", a line of white light, the house line and the intro sentence. */
+    .hero-fine {
+        font-family: var(--font-sans);
+        font-size: clamp(3rem, 6.4vw, 6.2rem);
+        font-weight: 300;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--color-on-dark);
+    }
+
+    .hero-glow {
+        display: block;
+        width: min(100%, 600px);
+        height: 4px;
+        margin: clamp(30px, 4vw, 52px) 0;
+        border-radius: 50%;
+        /* Brightest at the left, under the start of the heading, fading out to the right. */
+        background: radial-gradient(ellipse at 30% 50%, #fff 0%, rgb(255 255 255 / 0.85) 30%, rgb(255 255 255 / 0) 75%);
+        box-shadow: 0 0 18px rgb(255 255 255 / 0.25);
+    }
+
+    .hero-fine-text {
+        max-width: 40ch;
+        font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+        line-height: 1.7;
+        color: rgb(255 255 255 / 0.8);
+    }
+
+    .hero-fine-line {
+        margin-bottom: clamp(22px, 2.6vw, 34px);
+        font-family: var(--font-sans);
+        font-size: clamp(1.7rem, 2.8vw, 2.7rem);
+        font-weight: 300;
+        line-height: 1.15;
+        color: var(--color-on-dark);
     }
 
     /* ---------- Hero slideshow ---------- */
@@ -54,9 +83,9 @@
         display: flex;
         align-items: center;
         gap: 16px;
-        font-size: 0.62rem;
+        font-size: 0.72rem;
         letter-spacing: 0.3em;
-        color: var(--color-parchment);
+        color: var(--color-on-dark);
     }
 
     .hero-progress {
@@ -83,7 +112,7 @@
         border: 1px solid var(--color-line);
         border-radius: 50%;
         background: transparent;
-        color: var(--color-parchment);
+        color: var(--color-on-dark);
         cursor: pointer;
         transition: border-color 0.4s, color 0.4s;
     }
@@ -108,13 +137,13 @@
         position: absolute;
         inset: 0;
         z-index: 1;
-        background: linear-gradient(0deg, var(--color-onyx) 0%, transparent 45%);
+        background: linear-gradient(0deg, var(--color-velvet) 0%, transparent 45%);
         pointer-events: none;
     }
 
     @media (min-width: 56.25rem) {
         .hero-fade {
-            background: linear-gradient(90deg, var(--color-onyx) 0%, transparent 32%);
+            background: linear-gradient(90deg, var(--color-velvet) 0%, transparent 32%);
         }
     }
 
@@ -184,10 +213,10 @@
         align-items: center;
         justify-content: center;
         gap: 24px;
-        font-size: 0.66rem;
+        font-size: 0.74rem;
         letter-spacing: 0.4em;
         text-transform: uppercase;
-        color: var(--color-mute);
+        color: var(--color-on-dark);
     }
 
     .signature::before,
@@ -394,7 +423,7 @@
         height: 46px;
         border: 1px solid var(--color-line);
         border-radius: 50%;
-        color: var(--color-bone);
+        color: var(--color-on-dark);
         transition: background-color 0.5s var(--ease-soft), border-color 0.5s var(--ease-soft), color 0.5s var(--ease-soft), transform 0.5s var(--ease-soft);
     }
 
@@ -414,7 +443,7 @@
 
     /* What the piece is ("Table lamp"), above its name on every card. */
     .product-kind {
-        font-size: 0.68rem;
+        font-size: 0.74rem;
         font-weight: 600;
         line-height: 1.4;
         letter-spacing: 0.24em;
@@ -428,7 +457,7 @@
         margin-top: 28px;
         font-size: 1.05rem;
         line-height: 1.75;
-        color: var(--color-bone);
+        color: var(--color-on-dark);
     }
 
     /* Rooms: large in-room photographs above the collection grid. Two tall photos side by side,
@@ -490,7 +519,7 @@
         inset: auto 0 0 0;
         padding: clamp(90px, 12vw, 160px) clamp(20px, 3vw, 44px) clamp(22px, 3vw, 40px);
         background: linear-gradient(to top, rgb(8 6 5 / 0.92) 0%, rgb(8 6 5 / 0.7) 45%, transparent 100%);
-        color: var(--color-bone);
+        color: var(--color-on-dark);
     }
 
     .room-kind {
@@ -513,6 +542,14 @@
         margin-top: 10px;
         font-size: 1.05rem;
         line-height: 1.6;
+    }
+
+    /* Phones: just the name and the caption over the photo; the whole card is still the link. */
+    @media (max-width: 47.99rem) {
+        .room-caption .room-kind,
+        .room-caption .room-link {
+            display: none;
+        }
     }
 
     .room-link {
@@ -660,7 +697,7 @@
 
     .ritual-card:hover .ritual-numeral {
         background: var(--color-olive);
-        color: var(--color-bone);
+        color: var(--color-on-dark);
     }
 
     /* Desktop: a fine gold line runs from each medallion across the gap to the next card. */
@@ -733,11 +770,19 @@
         align-items: center;
         gap: 14px;
         margin-top: 28px;
-        font-size: 0.66rem;
+        font-size: 0.74rem;
         font-weight: 500;
         letter-spacing: 0.22em;
         text-transform: uppercase;
         color: var(--color-olive);
+    }
+
+    .article-hero .journal-meta {
+        color: var(--color-gold);
+    }
+
+    .article-hero .journal-meta i {
+        background: var(--color-line-strong);
     }
 
     .journal-meta i {
@@ -772,7 +817,7 @@
         gap: 14px;
         margin-top: auto;
         padding-top: 24px;
-        font-size: 0.66rem;
+        font-size: 0.74rem;
         font-weight: 600;
         letter-spacing: 0.3em;
         text-transform: uppercase;

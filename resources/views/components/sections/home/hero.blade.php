@@ -1,13 +1,12 @@
 {{--
     sections/home/hero: cinematic split hero.
-    Left: kicker, the SILDEL wordmark (h1), tagline, intro, CTA, "Our Story" link and collection line.
+    Left, aligned left: "FINE ARTS" (h1), a line of white light under it, "WE THINK Genuine Cork",
+    the intro sentence, then the Treasures button and the "Our Story" link.
     Right: full-height product slideshow (resources/js/modules/hero-slideshow.js) bleeding to the edge,
     with a gold frame, live caption, slide counter, pause control and the rotating lynx badge.
     Below 900px the slideshow comes first as a tall banner.
 
-    content keys: kicker, title, tagline, intro, aside, cta{label,url}, link{label,url},
-                  collection_number, collection_label, foot_left, foot_right, badge, scroll,
-                  pause, play, slides[{image, alt, caption}]
+    content keys: title, line, intro, cta{label,url}, link{label,url}, badge, pause, play, slides[{image, alt, caption}]
 --}}
 @props(['content'])
 
@@ -49,40 +48,31 @@
         @endif
 
         <x-common.rotating-badge :text="$content['badge']" class="absolute right-[clamp(40px,5vw,76px)] bottom-[clamp(76px,8vw,112px)] z-[4] size-[112px] md:size-[150px]">
-            <x-common.emblem class="size-9 text-bone md:size-11" />
+            <x-common.emblem class="size-9 text-on-dark md:size-11" />
         </x-common.rotating-badge>
     </div>
 
-    {{-- Copy --}}
-    <div class="relative z-[2] flex flex-col justify-center px-(--gutter) pt-12 pb-20 md:py-[clamp(60px,8vw,120px)] md:pr-[clamp(24px,4vw,64px)] md:pl-[max(var(--gutter),(100vw-var(--container-site))/2)]">
-        <x-common.reveal>
-            <x-common.kicker>{{ $content['kicker'] }}</x-common.kicker>
-        </x-common.reveal>
-
-        <h1 id="hero-title" class="hero-wordmark mt-8" data-mask>
+    {{-- Copy: "Fine Arts", a line of light, the house line, the intro sentence and the two links. --}}
+    <div class="hero-copy relative z-[2] flex flex-col items-start justify-center px-(--gutter) pt-12 pb-20 md:py-[clamp(60px,8vw,120px)] md:pr-[clamp(24px,4vw,64px)] md:pl-[max(var(--gutter),(100vw-var(--container-site))/2)]">
+        <h1 id="hero-title" class="hero-fine" data-mask>
             <span class="mask-line"><span>{{ $content['title'] }}</span></span>
         </h1>
-        <x-common.reveal :delay="0.15">
-            <p class="mt-4 font-serif text-[clamp(1.35rem,2.2vw,1.9rem)] text-gold italic">{{ $content['tagline'] }}</p>
+
+        <x-common.reveal :delay="0.15" class="w-full">
+            <span class="hero-glow" aria-hidden="true"></span>
         </x-common.reveal>
 
         <x-common.reveal :delay="0.25">
-            <p class="mt-8 max-w-[470px] text-[1.02rem] text-parchment">{{ $content['intro'] }}</p>
-            <p class="mt-4 max-w-[470px] text-[0.95rem] text-mute-light">{{ $content['aside'] }}</p>
+            <p class="hero-fine-line">{{ $content['line'] }}</p>
+        </x-common.reveal>
+
+        <x-common.reveal :delay="0.35">
+            <p class="hero-fine-text">{{ $content['intro'] }}</p>
 
             <div class="mt-11 flex flex-wrap items-center gap-x-9 gap-y-5">
                 <x-ui.button :href="$content['cta']['url']" arrow>{{ $content['cta']['label'] }}</x-ui.button>
                 <x-ui.text-link :href="$content['link']['url']">{{ $content['link']['label'] }}</x-ui.text-link>
             </div>
-        </x-common.reveal>
-
-        <x-common.reveal :delay="0.35" class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
-            <span class="roman">{{ $content['collection_number'] }}&nbsp;&nbsp;{{ $content['collection_label'] }}</span>
-            <span class="flex items-center gap-2.5 text-[0.62rem] tracking-[0.32em] text-mute-light uppercase">
-                <span class="h-px w-5 bg-gold/60" aria-hidden="true"></span>
-                {{ $content['foot_left'] }}
-            </span>
-            <span class="text-[0.62rem] tracking-[0.32em] text-mute uppercase">{{ $content['foot_right'] }}</span>
         </x-common.reveal>
     </div>
 </section>

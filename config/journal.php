@@ -16,6 +16,25 @@ return [
 
     'articles' => [
         [
+            'slug' => 'how-to-care-for-cork-furniture-and-decor',
+            'title' => 'How to Care for Cork Furniture and Decor: A Simple Guide',
+            'seo_title' => 'How to Clean and Care for Cork Furniture',
+            'excerpt' => 'How to clean cork, what to do when something spills, where to place cork in the home, and how to care for the marble, glass and metal we pair with it.',
+            'topic' => 'Care',
+            'date' => '2026-11-27',
+            'image' => 'images/sildel/journal/cork-care-guide.webp',
+            'image_alt' => 'Abyss, a sculpted cork bark bowl on a white Carrara marble disc',
+            'keywords' => ['how to clean cork', 'cork furniture care', 'how to care for cork', 'cork spill', 'clean cork table', 'cork lamp care'],
+            'faq' => [
+                ['q' => 'How do I clean cork furniture?', 'a' => 'Dust it with a soft, dry cloth. For textured bark, use a soft, dry brush to reach into the grooves. Cork does not need oils, waxes or polishes.'],
+                ['q' => 'What should I do if I spill something on cork?', 'a' => 'Press a dry cloth onto the spill to absorb it, without rubbing, and let the piece dry naturally away from heat. For a sticky spill, dab with a cloth very lightly dampened with water and dry it at once.'],
+                ['q' => 'Can I use cleaning products on cork?', 'a' => 'No. Bleach, solvents, ammonia, furniture sprays and abrasive sponges can stain or damage cork. A dry cloth is all it needs.'],
+                ['q' => 'Does cork fade in the sun?', 'a' => 'Like wood and fabric, cork slowly changes colour in strong, constant sunlight. Occasional light is no problem, but avoid a spot in full sun all day.'],
+                ['q' => 'Can cork get wet?', 'a' => 'Cork resists water for a while, so you have time to wipe a spill away, but it should never be soaked, rinsed under a tap or filled with liquid.'],
+                ['q' => 'How does cork age?', 'a' => 'Slowly and gracefully. Its colour may become a little warmer or paler with time, and raw bark may lose a few tiny flakes at the edges. This is the natural life of the material, not damage.'],
+            ],
+        ],
+        [
             'slug' => 'cork-the-complete-guide-from-cork-oak-to-your-home',
             'title' => 'Cork: The Complete Guide, From the Cork Oak to Your Home',
             'seo_title' => 'What Is Cork? A Complete Guide to the Material',
@@ -90,6 +109,7 @@ return [
         [
             'slug' => 'portuguese-cork-art-why-portugal-leads-the-world-in-genuine-cork-design',
             'title' => 'Portuguese Cork Art: Why Portugal Leads the World in Genuine Cork Design',
+            'seo_title' => 'Portuguese Cork Art: Why Portugal Leads the World',
             'excerpt' => 'Around half of the world’s cork grows in Portugal. Discover what makes Portuguese cork the finest, how to recognise genuine cork, and where to find handcrafted cork art.',
             'topic' => 'Authentic Cork',
             'date' => '2026-11-05',
@@ -99,6 +119,7 @@ return [
         [
             'slug' => 'luxury-cork-home-decor-in-the-usa-bringing-portuguese-cork-art-into-american-interiors',
             'title' => 'Luxury Cork Home Decor in the USA: Bringing Portuguese Cork Art Into American Interiors',
+            'seo_title' => 'Luxury Cork Home Decor in the USA',
             'excerpt' => 'Why US interior designers are choosing genuine Portuguese cork, how to style handcrafted cork art in American homes, and how to order a piece from Portugal.',
             'topic' => 'Interiors',
             'date' => '2026-11-04',
@@ -108,6 +129,7 @@ return [
         [
             'slug' => 'sustainable-luxury-interiors-in-the-uk-why-designers-are-choosing-genuine-cork',
             'title' => 'Sustainable Luxury Interiors in the UK: Why Designers Are Choosing Genuine Cork',
+            'seo_title' => 'Sustainable Luxury Interiors in the UK',
             'excerpt' => 'From London townhouses to country homes, genuine Portuguese cork brings character and sustainability to British interiors. A guide for UK designers and homeowners.',
             'topic' => 'Design Trends',
             'date' => '2026-11-03',
@@ -117,6 +139,7 @@ return [
         [
             'slug' => 'natural-cork-decor-for-australian-homes-sustainable-design-for-sunlit-interiors',
             'title' => 'Natural Cork Decor for Australian Homes: Sustainable Design for Sunlit Interiors',
+            'seo_title' => 'Natural Cork Decor for Australian Homes',
             'excerpt' => 'How genuine Portuguese cork suits Australian coastal and open-plan homes, how to care for it in a sunny climate, and how to bring handcrafted cork art to Australia.',
             'topic' => 'Interiors',
             'date' => '2026-11-02',
@@ -126,6 +149,7 @@ return [
         [
             'slug' => 'cork-furniture-in-2026-the-natural-choice-for-timeless-and-sustainable-interiors',
             'title' => 'Cork Furniture in 2026: The Natural Choice for Timeless and Sustainable Interiors',
+            'seo_title' => 'Cork Furniture in 2026: Timeless and Sustainable',
             'excerpt' => 'Harvested from Portuguese cork oak forests, genuine cork brings together environmental responsibility and timeless elegance in the furniture of 2026.',
             'topic' => 'Cork Furniture',
             'date' => '2026-09-03',
@@ -135,6 +159,7 @@ return [
         [
             'slug' => 'cork-design-trends-for-2025-shaping-sustainable-and-timeless-interiors',
             'title' => 'Cork Design Trends for 2025: Shaping Sustainable and Timeless Interiors',
+            'seo_title' => 'Cork Design Trends for 2025',
             'excerpt' => 'Why genuine cork has become one of the leading materials in interior design, and how the Sildel collections bring it into the home.',
             'topic' => 'Design Trends',
             'date' => '2026-09-02',
@@ -144,6 +169,7 @@ return [
         [
             'slug' => 'authentic-cork-as-frontrunner-for-2024-furniture-trends-2',
             'title' => 'Authentic Cork as Frontrunner for 2024 Trends in Furniture',
+            'seo_title' => 'Authentic Cork Leads 2024 Furniture Trends',
             'excerpt' => 'Curved furniture, textured fabrics and sustainability defined 2023. Authentic cork is emerging as the leading material for furniture and decor.',
             'topic' => 'Design Trends',
             'date' => '2024-01-02',
@@ -153,6 +179,7 @@ return [
         [
             'slug' => 'trends-in-sustainable-lighting-for-interior-decoration',
             'title' => 'Trends in Sustainable Lighting for Interior Decoration',
+            'seo_title' => 'Sustainable Lighting Trends for Interior Decoration',
             'excerpt' => 'Light shapes how a room feels. A look at sustainable lighting and the natural materials that make a space welcoming and refined.',
             'topic' => 'Lighting',
             'date' => '2023-06-22',
@@ -162,6 +189,7 @@ return [
         [
             'slug' => 'which-materials-is-the-best-choice-for-luxury-home-decor',
             'title' => 'Which Material Is the Best Choice for Luxury Home Decor?',
+            'seo_title' => 'The Best Materials for Luxury Home Decor',
             'excerpt' => 'Genuine cork, white marble and steel compared with crystal, porcelain and ceramics: the materials that stand out in luxury home decor.',
             'topic' => 'Interiors',
             'date' => '2023-05-17',
@@ -185,6 +213,22 @@ return [
     */
     'translations' => [
         'pt' => [
+            'how-to-care-for-cork-furniture-and-decor' => [
+                'title' => 'Como Cuidar de Mobiliário e Decoração em Cortiça: Um Guia Simples',
+                'seo_title' => 'Como Limpar e Cuidar de Peças em Cortiça',
+                'excerpt' => 'Como limpar a cortiça, o que fazer quando algo se entorna, onde colocar a cortiça em casa e como cuidar do mármore, do vidro e do metal que juntamos à cortiça.',
+                'topic' => 'Cuidados',
+                'image_alt' => 'Abyss, uma taça esculpida em casca de cortiça sobre um disco de mármore de Carrara branco',
+                'keywords' => ['como limpar cortiça', 'cuidados com cortiça', 'mobiliário em cortiça', 'limpar mesa de cortiça', 'candeeiro de cortiça'],
+                'faq' => [
+                    ['q' => 'Como se limpa o mobiliário em cortiça?', 'a' => 'Tire o pó com um pano macio e seco. Nas cascas com textura, use uma escova macia e seca para chegar às reentrâncias. A cortiça não precisa de óleos, ceras nem polimentos.'],
+                    ['q' => 'O que fazer se entornar algo sobre a cortiça?', 'a' => 'Pressione um pano seco sobre o líquido para o absorver, sem esfregar, e deixe a peça secar naturalmente, longe do calor. Se for pegajoso, toque com um pano muito ligeiramente humedecido em água e seque logo.'],
+                    ['q' => 'Posso usar produtos de limpeza na cortiça?', 'a' => 'Não. Lixívia, solventes, amoníaco, sprays para móveis e esponjas abrasivas podem manchar ou danificar a cortiça. Basta um pano seco.'],
+                    ['q' => 'A cortiça perde a cor ao sol?', 'a' => 'Tal como a madeira e os tecidos, a cortiça muda lentamente de cor com sol forte e constante. A luz ocasional não é problema, mas evite um lugar com sol direto todo o dia.'],
+                    ['q' => 'A cortiça pode molhar-se?', 'a' => 'A cortiça resiste à água durante algum tempo, o que lhe dá tempo para limpar um líquido, mas nunca deve ser mergulhada, passada por água corrente nem cheia de líquido.'],
+                    ['q' => 'Como envelhece a cortiça?', 'a' => 'Devagar e com elegância. A cor pode ficar um pouco mais quente ou mais clara com o tempo, e a casca em bruto pode perder algumas lascas minúsculas nas arestas. É a vida natural do material, não um defeito.'],
+                ],
+            ],
             'cork-the-complete-guide-from-cork-oak-to-your-home' => [
                 'title' => 'Cortiça: O Guia Completo, do Sobreiro até à Sua Casa',
                 'seo_title' => 'O que é a Cortiça? Guia Completo do Material',
@@ -247,54 +291,63 @@ return [
             ],
             'portuguese-cork-art-why-portugal-leads-the-world-in-genuine-cork-design' => [
                 'title' => 'Arte em Cortiça Portuguesa: Porque Lidera Portugal o Design em Cortiça Genuína',
+                'seo_title' => 'Arte em Cortiça Portuguesa: Porque Lidera Portugal',
                 'excerpt' => 'Cerca de metade da cortiça do mundo nasce em Portugal. Descubra o que torna a cortiça portuguesa a melhor, como reconhecer a cortiça genuína e onde encontrar arte em cortiça feita à mão.',
                 'topic' => 'Cortiça Autêntica',
                 'image_alt' => 'Jarras de porcelana sobre bases de cortiça portuguesa feitas à mão',
             ],
             'luxury-cork-home-decor-in-the-usa-bringing-portuguese-cork-art-into-american-interiors' => [
                 'title' => 'Decoração de Luxo em Cortiça nos EUA: Arte em Cortiça Portuguesa nos Interiores Americanos',
+                'seo_title' => 'Decoração de Luxo em Cortiça nos EUA',
                 'excerpt' => 'Porque escolhem os designers de interiores norte-americanos a cortiça portuguesa genuína, como decorar com arte em cortiça feita à mão e como encomendar uma peça a partir de Portugal.',
                 'topic' => 'Interiores',
                 'image_alt' => 'Jarra de porcelana sobre uma base de cortiça esculpida, num pavimento de cortiça em xadrez',
             ],
             'sustainable-luxury-interiors-in-the-uk-why-designers-are-choosing-genuine-cork' => [
                 'title' => 'Interiores de Luxo Sustentável no Reino Unido: Porque Escolhem os Designers a Cortiça Genuína',
+                'seo_title' => 'Interiores de Luxo Sustentável no Reino Unido',
                 'excerpt' => 'Das casas georgianas de Londres às casas de campo, a cortiça portuguesa genuína dá carácter e sustentabilidade aos interiores britânicos. Um guia para designers e proprietários no Reino Unido.',
                 'topic' => 'Tendências de Design',
                 'image_alt' => 'Átrio clássico com escadaria branca e um espelho dourado',
             ],
             'natural-cork-decor-for-australian-homes-sustainable-design-for-sunlit-interiors' => [
                 'title' => 'Decoração em Cortiça Natural para Casas Australianas: Design Sustentável para Interiores Luminosos',
+                'seo_title' => 'Decoração em Cortiça para Casas Australianas',
                 'excerpt' => 'Como a cortiça portuguesa genuína se adapta às casas costeiras e de plano aberto da Austrália, como cuidar dela num clima soalheiro e como levar arte em cortiça feita à mão até à Austrália.',
                 'topic' => 'Interiores',
                 'image_alt' => 'Candeeiro de mesa Leaf em cortiça, a brilhar com uma luz dourada e quente',
             ],
             'cork-furniture-in-2026-the-natural-choice-for-timeless-and-sustainable-interiors' => [
                 'title' => 'Mobiliário em Cortiça em 2026: A Escolha Natural para Interiores Intemporais e Sustentáveis',
+                'seo_title' => 'Mobiliário em Cortiça em 2026',
                 'excerpt' => 'Extraída dos montados de sobro portugueses, a cortiça genuína une responsabilidade ambiental e elegância intemporal no mobiliário de 2026.',
                 'topic' => 'Mobiliário em Cortiça',
                 'image_alt' => 'Mesa esculpida em cortiça e vidro num átrio clássico de mármore',
             ],
             'cork-design-trends-for-2025-shaping-sustainable-and-timeless-interiors' => [
                 'title' => 'Tendências de Design em Cortiça para 2025: Interiores Sustentáveis e Intemporais',
+                'seo_title' => 'Tendências de Design em Cortiça para 2025',
                 'excerpt' => 'Porque se tornou a cortiça genuína um dos materiais de referência no design de interiores, e como as coleções Sildel a trazem para dentro de casa.',
                 'topic' => 'Tendências de Design',
                 'image_alt' => 'Candeeiro de suspensão Crescent em cortiça, por cima de um espelho dourado num corredor branco',
             ],
             'authentic-cork-as-frontrunner-for-2024-furniture-trends-2' => [
                 'title' => 'A Cortiça Genuína como Líder nas Tendências de Móveis para 2024',
+                'seo_title' => 'Cortiça Genuína nas Tendências de Móveis 2024',
                 'excerpt' => 'Mobiliário curvo, tecidos texturizados e sustentabilidade marcaram 2023. A cortiça autêntica afirma-se como o material de referência para mobiliário e decoração.',
                 'topic' => 'Tendências de Design',
                 'image_alt' => 'Jarras de porcelana sobre bases de cortiça esculpida numa prateleira iluminada',
             ],
             'trends-in-sustainable-lighting-for-interior-decoration' => [
                 'title' => 'Tendências em Iluminação Sustentável para Decoração de Interiores',
+                'seo_title' => 'Tendências em Iluminação Sustentável de Interiores',
                 'excerpt' => 'A luz molda a forma como sentimos um espaço. Um olhar sobre a iluminação sustentável e os materiais naturais que tornam um ambiente acolhedor e requintado.',
                 'topic' => 'Iluminação',
                 'image_alt' => 'Candeeiro de mesa Shale em cortiça, com uma luz quente',
             ],
             'which-materials-is-the-best-choice-for-luxury-home-decor' => [
                 'title' => 'Qual o Material que é a Melhor Escolha para a Decoração de Luxo em Casa?',
+                'seo_title' => 'Os Melhores Materiais para Decoração de Luxo',
                 'excerpt' => 'Cortiça genuína, mármore branco e aço comparados com cristal, porcelana e cerâmica: os materiais que se destacam na decoração de luxo.',
                 'topic' => 'Interiores',
                 'image_alt' => 'Candeeiro Fireflies em cortiça a brilhar contra uma parede escura',

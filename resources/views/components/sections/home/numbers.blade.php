@@ -12,7 +12,7 @@
     <x-common.section-container>
         <div class="mx-auto mb-[clamp(56px,7vw,90px)] max-w-[760px] text-center">
             <x-common.kicker tone="bronze" lines="both" align="center">{{ $content['kicker'] }}</x-common.kicker>
-            <x-common.mask-heading :lines="$content['title']" id="numbers-title" class="mt-[22px] text-ink [&_em]:text-bronze" />
+            <x-common.mask-heading :lines="$content['title']" id="numbers-title" class="mt-[22px] text-ink" />
             @if (! empty($content['intro']))
                 <x-common.reveal as="p" :delay="0.15" class="mx-auto mt-7 max-w-[620px] text-ink-soft">{{ $content['intro'] }}</x-common.reveal>
             @endif

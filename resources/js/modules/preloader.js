@@ -1,6 +1,6 @@
 const SESSION_KEY = 'sildel:intro';
-const MIN_DURATION = 1700;
-const MAX_WAIT = 4000;
+// Kept short: the intro shows the name, it does not wait for every photograph to download.
+const MIN_DURATION = 900;
 
 /**
  * Plays the letter-by-letter intro once per session, then slides it away.
@@ -47,12 +47,7 @@ export function initPreloader() {
             }, Math.max(0, MIN_DURATION - (performance.now() - started)));
         };
 
-        if (document.readyState === 'complete') {
-            finish();
-        } else {
-            window.addEventListener('load', finish, { once: true });
-            // Never hold the page hostage to a slow image.
-            setTimeout(finish, MAX_WAIT);
-        }
+        // The page is already parsed when this runs; images keep loading behind the reveal.
+        finish();
     });
 }

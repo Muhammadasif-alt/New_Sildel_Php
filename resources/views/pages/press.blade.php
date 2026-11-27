@@ -1,5 +1,6 @@
 {{--
-    Press: magazine features on a dark gallery wall. Items with a PDF open as a page-turning
+    Press: one row per magazine feature, the clipping beside a short account of what was printed
+    (sides alternate). Items with a PDF open as a page-turning
     flipbook (resources/js/modules/flipbook.js: PDF.js renders the pages, StPageFlip turns them);
     the others open the clipping enlarged. Without JavaScript the card links straight to the PDF/image.
 --}}
@@ -17,43 +18,54 @@
         :breadcrumbs="[[$page['hero']['kicker'], url()->current()]]"
     />
 
-    <section class="bg-onyx pb-[clamp(68px,8vw,108px)] text-bone" data-flipbook>
-        <x-common.section-container as="ul" class="press-grid border-t border-line pt-[clamp(56px,7vw,90px)]" role="list">
+    <section class="bg-onyx pb-[clamp(68px,8vw,108px)] text-on-dark" data-flipbook>
+        {{-- One row per feature: the clipping on one side, the story on the other; sides alternate. --}}
+        <x-common.section-container as="ul" class="press-list border-t border-line pt-[clamp(56px,7vw,90px)]" role="list">
             @foreach ($page['items'] as $item)
                 @php
                     $pdf = $item['pdf'] ?? null;
                     $label = $item['publication'].(! empty($item['date']) ? ', '.$item['date'] : '');
+                    $action = $pdf ? $viewer['read'] : $viewer['view'];
+                    $trigger = [
+                        'href' => asset($pdf ?? $item['image']),
+                        'data-flipbook-open' => true,
+                        'data-title' => $item['publication'],
+                        'data-date' => $item['date'] ?? '',
+                        'aria-haspopup' => 'dialog',
+                    ] + ($pdf ? ['data-pdf' => asset($pdf)] : ['data-image' => asset($item['image'])]);
                 @endphp
-                <x-common.reveal as="li" :delay="($loop->index % 3) * 0.1">
-                    <a
-                        href="{{ asset($pdf ?? $item['image']) }}"
-                        class="press-card group"
-                        data-flipbook-open
-                        @if ($pdf) data-pdf="{{ asset($pdf) }}" @else data-image="{{ asset($item['image']) }}" @endif
-                        data-title="{{ $item['publication'] }}"
-                        data-date="{{ $item['date'] ?? '' }}"
-                        aria-label="{{ ($pdf ? $viewer['read'] : $viewer['view']).': '.$label }}"
-                        aria-haspopup="dialog"
-                    >
-                        <div class="press-media">
-                            <x-common.cork-image :src="$item['image']" alt="" variant="dark" class="size-full" sizes="(min-width: 1100px) 30vw, (min-width: 600px) 45vw, 100vw" />
-                            <span class="press-open" aria-hidden="true">
-                                @if ($pdf)
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Zm0 0v13" /></svg>
-                                @else
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8v6M8 11h6" /></svg>
-                                @endif
-                                <span>{{ $pdf ? $viewer['read'] : $viewer['view'] }}</span>
-                            </span>
-                        </div>
-                        <div class="press-info">
-                            <span class="press-title">{{ $item['publication'] }}</span>
+                <li @class(['press-row', 'press-row-reverse' => $loop->odd === false])>
+                    <x-common.reveal class="press-row-media">
+                        <a {{ new \Illuminate\View\ComponentAttributeBag($trigger) }} class="press-card group" aria-label="{{ $action.': '.$label }}">
+                            <div class="press-media">
+                                <x-common.cork-image :src="$item['image']" :alt="$item['headline'].', '.$label" variant="dark" class="size-full" sizes="(min-width: 900px) 50vw, 100vw" />
+                                <span class="press-open" aria-hidden="true">
+                                    @if ($pdf)
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Zm0 0v13" /></svg>
+                                    @else
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8v6M8 11h6" /></svg>
+                                    @endif
+                                    <span>{{ $action }}</span>
+                                </span>
+                            </div>
+                        </a>
+                    </x-common.reveal>
+
+                    <x-common.reveal :delay="0.12" class="press-row-copy">
+                        <p class="press-meta">
+                            <span>{{ $item['publication'] }}</span>
                             @if (! empty($item['date']))
-                                <span class="caps text-gold">{{ $item['date'] }}</span>
+                                <i aria-hidden="true"></i><span>{{ $item['date'] }}</span>
                             @endif
-                        </div>
-                    </a>
-                </x-common.reveal>
+                            @if (! empty($item['issue']))
+                                <i aria-hidden="true"></i><span>{{ $item['issue'] }}</span>
+                            @endif
+                        </p>
+                        <h2 class="press-headline">{{ $item['headline'] }}</h2>
+                        <p class="press-text">{{ $item['text'] }}</p>
+                        <a {{ new \Illuminate\View\ComponentAttributeBag($trigger) }} class="text-link mt-8 text-on-dark" aria-label="{{ $action.': '.$label }}">{{ $action }}</a>
+                    </x-common.reveal>
+                </li>
             @endforeach
         </x-common.section-container>
 
