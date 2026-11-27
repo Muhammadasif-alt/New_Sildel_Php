@@ -1079,9 +1079,16 @@
         color: var(--color-gold);
     }
 
+    /* Smaller than other h3s so each edition title fits on one line beside the year. */
     .edition-title {
         margin-top: 14px;
-        font-size: clamp(2rem, 3.6vw, 3.2rem);
+        font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+    }
+
+    @media (min-width: 56.25rem) {
+        .edition-title {
+            white-space: nowrap;
+        }
     }
 
     .edition-text {
