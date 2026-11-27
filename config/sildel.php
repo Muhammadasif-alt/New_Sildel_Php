@@ -193,11 +193,11 @@ return [
                     'play' => 'Play slideshow',
                     // Rotating hero photographs (crossfade every few seconds).
                     'slides' => [
-                        ['image' => 'images/sildel/hero/leaf-dourado.webp', 'alt' => 'Leaf Dourado cork table lamp glowing gold from within', 'caption' => 'Leaf Dourado, Gold Edition'],
+                        ['image' => 'images/sildel/hero/leaf-dourado.webp', 'alt' => 'Leaf Golden cork table lamp glowing gold from within', 'caption' => 'Leaf Golden, Gold Edition'],
                         ['image' => 'images/sildel/hero/abyss.webp', 'alt' => 'Abyss sculptural cork bowl on a Carrara marble disc', 'caption' => 'Abyss, Carrara Marble'],
                         ['image' => 'images/sildel/hero/crescent.webp', 'alt' => 'Crescent suspended cork light, lit', 'caption' => 'Crescent, 1330 x 300 mm'],
                         ['image' => 'images/sildel/hero/fireflies.webp', 'alt' => 'Fireflies, a tall sculpture of stacked cork pieces', 'caption' => 'Fireflies'],
-                        ['image' => 'images/sildel/hero/carre-dor.webp', 'alt' => "Carré d'Or cork and gold lamp", 'caption' => "Carré d'Or, Gold Edition"],
+                        ['image' => 'images/sildel/hero/carre-dor.webp', 'alt' => "Carré d'Or, a mirror set in a block of natural cork bark", 'caption' => "Carré d'Or mirror"],
                         ['image' => 'images/sildel/hero/equilibrium.webp', 'alt' => 'Equilibrium sculptural cork shell', 'caption' => 'Equilibrium'],
                         ['image' => 'images/sildel/hero/hot-spring.webp', 'alt' => 'Hot Spring cork table lamp', 'caption' => 'Hot Spring'],
                         ['image' => 'images/sildel/hero/halley.webp', 'alt' => 'Halley, a cork log with a round mirror', 'caption' => 'Halley, 600 x 300 mm'],
@@ -436,11 +436,11 @@ return [
                     'play' => 'Reproduzir apresentação',
                     // Only alt/caption are translated; image paths merge from "en" by index.
                     'slides' => [
-                        ['alt' => 'Candeeiro de mesa em cortiça Leaf Dourado com brilho dourado interior', 'caption' => 'Leaf Dourado, Edição Ouro'],
+                        ['alt' => 'Candeeiro de mesa em cortiça Leaf Golden com brilho dourado interior', 'caption' => 'Leaf Golden, Edição Dourada'],
                         ['alt' => 'Taça escultural em cortiça Abyss sobre um disco de mármore de Carrara', 'caption' => 'Abyss, Mármore de Carrara'],
                         ['alt' => 'Candeeiro suspenso em cortiça Crescent, aceso', 'caption' => 'Crescent, 1330 x 300 mm'],
                         ['alt' => 'Fireflies, uma escultura alta de peças de cortiça empilhadas', 'caption' => 'Fireflies'],
-                        ['alt' => "Candeeiro Carré d'Or em cortiça e ouro", 'caption' => "Carré d'Or, Edição Ouro"],
+                        ['alt' => "Carré d'Or, um espelho encaixado num bloco de casca de cortiça natural", 'caption' => "Espelho Carré d'Or"],
                         ['alt' => 'Concha escultural em cortiça Equilibrium', 'caption' => 'Equilibrium'],
                         ['alt' => 'Candeeiro de mesa em cortiça Hot Spring', 'caption' => 'Hot Spring'],
                         ['alt' => 'Halley, um tronco de cortiça com um espelho redondo', 'caption' => 'Halley, 600 x 300 mm'],
