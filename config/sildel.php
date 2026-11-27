@@ -427,6 +427,8 @@ return [
             'home' => [
 
                 'hero' => [
+                    'title' => 'BELAS ARTES',
+                    'line' => 'PENSAMOS Cortiça Genuína',
                     'intro' => 'Peças exclusivas feitas à mão em cortiça portuguesa 100% autêntica. Nascidas na floresta, feitas para durar uma vida.',
                     'cta' => ['label' => 'Explorar Tesouros', 'url' => 'route:treasures.index'],
                     'link' => ['label' => 'Nossa História', 'url' => 'route:our-story'],
