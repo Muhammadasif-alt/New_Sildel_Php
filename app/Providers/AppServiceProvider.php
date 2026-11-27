@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Content\ConfigContentRepository;
 use App\Content\ContentRepository;
+use App\Content\DatabaseContentRepository;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -14,8 +14,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Swap for a database-backed implementation when an admin panel is added.
-        $this->app->singleton(ContentRepository::class, ConfigContentRepository::class);
+        // Treasures and Journal come from the database (edited at /admin); pages from the config files.
+        $this->app->singleton(ContentRepository::class, DatabaseContentRepository::class);
     }
 
     public function boot(): void

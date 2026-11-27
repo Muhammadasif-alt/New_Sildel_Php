@@ -96,26 +96,44 @@ class ConfigContentRepository implements ContentRepository
 
         $categories = $this->categories($locale);
         $care = $this->translated(config('treasures.care'), config("treasures.translations.$locale.care", []));
-        $copy = config("treasures.translations.$locale.products", []);
         $types = config("treasures.types.$locale") ?? config('treasures.types.'.$this->defaultLocale(), []);
 
-        return $this->products[$locale] = array_map(function (array $item) use ($locale, $categories, $types, $care, $copy) {
-            $item = [...$item, ...($copy[$item['slug']] ?? [])];
+        return $this->products[$locale] = array_map(function (array $item) use ($locale, $categories, $types, $care) {
             $folder = 'images/sildel/treasures/'.$item['slug'];
             $dark = 'images/sildel/products/'.$item['slug'].'.webp';
+            $gallery = $this->gallery($folder);
+            $image = $folder.'/card.webp';
+
+            // A piece added in the admin panel has no generated photo folder yet: use its uploaded photos.
+            if ($gallery === [] && ! empty($item['photos'])) {
+                $gallery = array_map(fn (string $photo) => ['src' => $photo, 'thumb' => $photo], $item['photos']);
+                $image = $item['photos'][0];
+            }
 
             return Product::fromArray([
                 ...$item,
                 'url' => LocalizedUrl::route('treasures.show', ['slug' => $item['slug']], $locale),
                 'category_label' => $categories[$item['category']] ?? '',
                 'type_label' => $types[$item['type'] ?? ''] ?? '',
-                'image' => $folder.'/card.webp',
+                'image' => $image,
                 // Black studio card (images/sildel/products/{slug}.webp) whenever one exists; otherwise the white card.
                 'dark_image' => PublicImage::exists($dark) ? $dark : null,
-                'gallery' => $this->gallery($folder),
+                'gallery' => $gallery,
                 'care' => array_values(array_filter(array_map(fn (string $key) => $care[$key] ?? null, $item['care'] ?? []))),
             ]);
-        }, config('treasures.products'));
+        }, $this->catalogueItems($locale));
+    }
+
+    /**
+     * The catalogue as plain arrays (config/treasures.php keys), translated copy merged in.
+     *
+     * @return list<array<string, mixed>>
+     */
+    protected function catalogueItems(string $locale): array
+    {
+        $copy = config("treasures.translations.$locale.products", []);
+
+        return array_map(fn (array $item) => [...$item, ...($copy[$item['slug']] ?? [])], config('treasures.products'));
     }
 
     public function product(string $slug, string $locale): ?Product
@@ -155,24 +173,41 @@ class ConfigContentRepository implements ContentRepository
     public function articles(string $locale): array
     {
         return array_map(fn (array $item) => Article::fromArray([
-            ...$this->articleCopy($item, $locale),
+            ...$item,
+            'body' => null,
             'url' => LocalizedUrl::route('journal.show', ['slug' => $item['slug']], $locale),
-        ]), config('journal.articles'));
+        ]), $this->articleItems($locale));
     }
 
     public function article(string $slug, string $locale): ?Article
     {
-        foreach (config('journal.articles') as $item) {
+        foreach ($this->articleItems($locale) as $item) {
             if ($item['slug'] === $slug) {
                 return Article::fromArray([
-                    ...$this->articleCopy($item, $locale),
+                    ...$item,
                     'url' => LocalizedUrl::route('journal.show', ['slug' => $slug], $locale),
-                    'body' => $this->markdown("journal/$slug.md", $locale),
+                    'body' => $this->articleBody($slug, $locale),
                 ]);
             }
         }
 
         return null;
+    }
+
+    /**
+     * The articles as plain arrays (config/journal.php keys), newest first, translated copy merged in.
+     *
+     * @return list<array<string, mixed>>
+     */
+    protected function articleItems(string $locale): array
+    {
+        return array_map(fn (array $item) => $this->articleCopy($item, $locale), config('journal.articles'));
+    }
+
+    /** The article text as HTML (resources/content/{locale}/journal/{slug}.md). */
+    protected function articleBody(string $slug, string $locale): ?string
+    {
+        return $this->markdown("journal/$slug.md", $locale);
     }
 
     public function legal(string $slug, string $locale): ?array
@@ -262,18 +297,23 @@ class ConfigContentRepository implements ContentRepository
             $file = resource_path("content/$candidate/$path");
 
             if (is_file($file)) {
-                $html = Str::markdown(file_get_contents($file), [
-                    'html_input' => 'strip',
-                    'allow_unsafe_links' => false,
-                ]);
-
-                // Site-relative links follow the current locale (/treasures becomes /pt/treasures).
-                return $locale === $this->defaultLocale()
-                    ? $html
-                    : preg_replace('#href="/(?!/)#', 'href="/'.$locale.'/', $html);
+                return $this->renderMarkdown(file_get_contents($file), $locale);
             }
         }
 
         return null;
+    }
+
+    /** Markdown to HTML (raw HTML stripped); site-relative links follow the locale (/treasures becomes /pt/treasures). */
+    protected function renderMarkdown(string $markdown, string $locale): string
+    {
+        $html = Str::markdown($markdown, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]);
+
+        return $locale === $this->defaultLocale()
+            ? $html
+            : preg_replace('#href="/(?!/)#', 'href="/'.$locale.'/', $html);
     }
 }

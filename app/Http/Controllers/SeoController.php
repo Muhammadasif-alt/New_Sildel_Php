@@ -69,7 +69,7 @@ class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /install', '', 'Sitemap: '.route('sitemap')]
+            ? ['User-agent: *', 'Disallow: /install', 'Disallow: /admin', '', 'Sitemap: '.route('sitemap')]
             : ['User-agent: *', 'Disallow: /'];
 
         return response(implode("\n", $lines)."\n")->header('Content-Type', 'text/plain; charset=UTF-8');

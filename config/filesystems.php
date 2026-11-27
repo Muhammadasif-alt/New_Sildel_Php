@@ -48,6 +48,17 @@ return [
             'report' => false,
         ],
 
+        // Photos uploaded in the admin panel. Rooted at public/ so existing site photos
+        // (images/sildel/...) preview in the admin; new uploads go to public/uploads/{journal,treasures}.
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            // Root-relative URLs (/images/...), so previews load on any host name (localhost, 127.0.0.1, the live domain).
+            'url' => '',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
